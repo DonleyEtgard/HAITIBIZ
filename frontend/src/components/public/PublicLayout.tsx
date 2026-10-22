@@ -4,15 +4,12 @@ import PublicNavbar from "./PublicNavbar";
 const PublicLayout = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background text-on-surface">
-      <div className="sticky top-0 z-50">
-        <PublicNavbar />
-      </div>
+      <PublicNavbar />
 
-      <main className="flex-1">
+      <main className="public-layout-main">
         <Outlet />
       </main>
 
-      <div className="h-1" />
     </div>
   );
 };

@@ -34,7 +34,7 @@ export const StatCard = ({ title, value, icon, trend, color = '#6366f1' }: StatC
           <Typography variant="overline" sx={{ color: 'text.secondary', fontWeight: 600, mb: 1, display: 'block' }}>
             {title}
           </Typography>
-          <Typography variant="h4" sx={{ fontWeight: 700, color: 'text.primary', mb: trend ? 1.5 : 0 }}>
+          <Typography variant="h4" sx={{ fontWeight: 700, color: 'text.primary', mb: trend ? 1.5 : 0, fontSize: { xs: '1.15rem', sm: '1.5rem', md: '1.8rem' }, overflowWrap: 'anywhere' }}>
             {value}
           </Typography>
           {trend && (

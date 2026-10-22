@@ -70,8 +70,8 @@ const RegisterPage: React.FC = () => {
         }
       );
       navigate("/app/dashboard", { replace: true });
-    } catch (err: any) {
-      setFormError(err?.message || error || t("register.registrationError"));
+    } catch (err: unknown) {
+      setFormError((err instanceof Error ? err.message : null) || error || t("register.registrationError"));
     }
   };
 
@@ -80,7 +80,7 @@ const RegisterPage: React.FC = () => {
   // ========================================================================
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-6 relative overflow-hidden">
+    <div className="auth-screen bg-background flex items-center justify-center p-6 relative overflow-hidden">
       {/* Decorative Blobs */}
       <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-blue-600/20 rounded-full blur-[120px]" />
       <div className="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-purple-600/20 rounded-full blur-[120px]" />
@@ -100,7 +100,7 @@ const RegisterPage: React.FC = () => {
 
           {/* ERROR ALERT */}
           {(formError || error) && (
-            <div className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/20 animate-in fade-in slide-in-from-top-2 duration-300 flex items-center gap-3">
+            <div role="alert" aria-live="polite" className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/20 animate-in fade-in slide-in-from-top-2 duration-300 flex items-center gap-3">
               <span className="text-lg">⚠️</span>
               <p className="text-sm font-medium text-red-400">{formError || error}</p>
             </div>
@@ -228,7 +228,7 @@ const RegisterPage: React.FC = () => {
               </label>
             </div>
 
-            <button type="submit" disabled={isLoading} className="mt-4">
+            <button type="submit" disabled={isLoading} aria-busy={isLoading} className="mt-4">
               {isLoading ? t("register.provisioningWorkspace") : t("register.registerButton")}
             </button>
           </form>

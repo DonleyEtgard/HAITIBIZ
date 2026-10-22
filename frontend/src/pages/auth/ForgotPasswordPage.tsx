@@ -37,7 +37,7 @@ const ForgotPasswordPage: React.FC = () => {
   const loading = isLoading;
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-6 relative overflow-hidden">
+    <div className="auth-screen bg-background flex items-center justify-center p-6 relative overflow-hidden">
       {/* Decorative Blobs (Igual que en Login/Register) */}
       <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-blue-600/20 rounded-full blur-[120px]" />
       <div className="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-purple-600/20 rounded-full blur-[120px]" />
@@ -57,7 +57,7 @@ const ForgotPasswordPage: React.FC = () => {
 
           {/* ERROR ALERT */}
           {(localError || error) && (
-            <div className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/20 animate-in fade-in slide-in-from-top-2 duration-300 flex items-center gap-3">
+            <div role="alert" aria-live="polite" className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/20 animate-in fade-in slide-in-from-top-2 duration-300 flex items-center gap-3">
               <span className="text-lg">⚠️</span>
               <p className="text-sm font-medium text-red-400">{localError || error}</p>
             </div>
@@ -73,12 +73,12 @@ const ForgotPasswordPage: React.FC = () => {
                 </p>
               </div>
               
-              <button
-                onClick={() => window.location.href = '/login'}
-                className="w-full h-11 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-bold transition-all hover:scale-[1.02]"
+              <Link
+                to="/login"
+                className="w-full h-11 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-bold transition-all hover:scale-[1.02] flex items-center justify-center"
               >
                 {t("auth.backToLogin")}
-              </button>
+              </Link>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-6">
@@ -101,7 +101,7 @@ const ForgotPasswordPage: React.FC = () => {
                 />
               </label>
 
-              <button type="submit" disabled={loading} className="mt-4">
+              <button type="submit" disabled={loading} aria-busy={loading} className="mt-4">
                 {loading ? t("auth.processing") : t("auth.sendInstructions")}
               </button>
 

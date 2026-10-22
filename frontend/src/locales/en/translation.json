@@ -1,5 +1,6 @@
 {
   "navigation": {
+    "pageTitles": { "roles": "Role management", "users": "User administration", "products": "Product management", "sales": "Sales dashboard", "customers": "Customer directory", "stock": "Inventory control", "reports": "Sales reports", "subscription": "Subscription" },
     "publicNavbar": {
       "home": "Home",
       "about": "About",
@@ -92,6 +93,10 @@
   },
 
   "dashboard": {
+    "completed": "Completed", "pending": "Pending", "cancelled": "Cancelled",
+    "criticalStock": "Low stock", "manageAlerts": "View alerts", "noCriticalStock": "No products are below the stock threshold.",
+    "noRecentActivity": "No sales have been recorded yet.", "sale": "Sale", "financeNote": "Amounts use the loaded sales and stock movements; recent activity shows each sale's original currency.",
+    "productCategories": "Products by category", "customerDebt": "Debt", "newSale": "Register a sale", "newProduct": "Create a product", "viewStock": "View inventory", "newCustomer": "Manage customers", "uncategorized": "Uncategorized",
     "title": "Dashboard",
     "subtitle": "Business overview and analytics",
     "welcome": "Welcome back!",

@@ -6,6 +6,8 @@ import { useNavigate, useLocation, Link } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import { useTranslation } from "react-i18next";
 
+type LoginLocationState = { from?: { pathname?: string } };
+
 // ============================================================================
 // COMPONENT
 // ============================================================================
@@ -99,17 +101,15 @@ const LoginPage: React.FC = () => {
         password
       );
 
-      const from = (location.state as any)?.from?.pathname || "/app/dashboard";
+      const from = (location.state as LoginLocationState | null)?.from?.pathname || "/app/dashboard";
       navigate(from, { replace: true });
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(
         "❌ Login error:",
         err
       );
 
-      setFormError(
-        err.message || t("auth.loginFailed")
-      );
+      setFormError(err instanceof Error ? err.message : t("auth.loginFailed"));
     }
   };
 
@@ -118,7 +118,7 @@ const LoginPage: React.FC = () => {
   // ========================================================================
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-6 relative overflow-hidden">
+    <div className="auth-screen bg-background flex items-center justify-center p-6 relative overflow-hidden">
       {/* Decorative Blobs */}
       <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-blue-600/20 rounded-full blur-[120px]" />
       <div className="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-purple-600/20 rounded-full blur-[120px]" />
@@ -138,7 +138,7 @@ const LoginPage: React.FC = () => {
 
           {/* ERROR ALERT */}
           {(formError || error) && (
-            <div className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/20 animate-in fade-in slide-in-from-top-2 duration-300 flex items-center gap-3">
+            <div role="alert" aria-live="polite" className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/20 animate-in fade-in slide-in-from-top-2 duration-300 flex items-center gap-3">
               <span className="text-lg">⚠️</span>
               <p className="text-sm font-medium text-red-400">{formError || error}</p>
             </div>
@@ -190,7 +190,7 @@ const LoginPage: React.FC = () => {
               </div>
             </label>
 
-            <button type="submit" disabled={isLoading} className="mt-4">
+            <button type="submit" disabled={isLoading} aria-busy={isLoading} className="mt-4">
               {isLoading ? (
                 <div className="flex items-center gap-2">
                   <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -201,15 +201,6 @@ const LoginPage: React.FC = () => {
               )}
             </button>
           </form>
-
-          <div className="relative flex items-center py-6">
-            <div className="flex-grow border-t border-slate-700/50"></div>
-            <span className="flex-shrink mx-4 text-slate-500 text-xs font-bold uppercase tracking-widest">
-              {t("auth.quickAccess")}
-            </span>
-            <div className="flex-grow border-t border-slate-700/50"></div>
-          </div>
-
 
         </div>
 

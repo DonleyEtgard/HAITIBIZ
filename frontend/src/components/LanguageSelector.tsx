@@ -21,15 +21,15 @@ export const LanguageSelector = () => {
         value={i18n.language}
         onChange={(e) => changeLanguage(e.target.value)}
         sx={{
-          color: "white",
+          color: "text.primary",
           "& .MuiOutlinedInput-notchedOutline": {
-            borderColor: "rgba(255, 255, 255, 0.5)",
+            borderColor: "divider",
           },
           "&:hover .MuiOutlinedInput-notchedOutline": {
-            borderColor: "white",
+            borderColor: "text.primary",
           },
           "& .MuiSvgIcon-root": {
-            color: "white",
+            color: "text.secondary",
           },
         }}
       >

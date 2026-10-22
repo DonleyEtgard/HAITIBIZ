@@ -152,8 +152,18 @@ export const createSubscriptionPayment = async (paymentMethod: string) => {
 // ======================================================
 
 // GET ALL SALES
+type SalesListResponse = {
+  success: boolean;
+  data: Sale[];
+};
+
 export const getSales = async (): Promise<Sale[]> => {
-  return await getWithCache<Sale[]>("/sales");
+  const response = await getWithCache<Sale[] | SalesListResponse>("/sales");
+
+  if (Array.isArray(response)) return response;
+  if (response.success && Array.isArray(response.data)) return response.data;
+
+  throw new Error("Invalid sales response: expected an array in data.");
 };
 
 // CREATE SALE

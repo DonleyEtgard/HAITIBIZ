@@ -1,5 +1,6 @@
 {
   "navigation": {
+    "pageTitles": { "roles": "Gestión de roles", "users": "Administración de usuarios", "products": "Gestión de productos", "sales": "Panel de ventas", "customers": "Directorio de clientes", "stock": "Control de inventario", "reports": "Informes de ventas", "subscription": "Suscripción" },
     "publicNavbar": {
       "home": "Inicio",
       "about": "Nosotros",
@@ -86,6 +87,10 @@
   },
 
    "dashboard": {
+    "completed": "Completadas", "pending": "Pendientes", "cancelled": "Canceladas",
+    "criticalStock": "Stock crítico", "manageAlerts": "Ver alertas", "noCriticalStock": "No hay productos con stock crítico.",
+    "noRecentActivity": "Todavía no hay ventas registradas.", "sale": "Venta", "financeNote": "Los importes se calculan con las ventas y movimientos cargados; en la actividad se muestra la moneda original.",
+    "productCategories": "Productos por categoría", "customerDebt": "Deuda", "newSale": "Registrar venta", "newProduct": "Crear producto", "viewStock": "Consultar inventario", "newCustomer": "Gestionar clientes", "uncategorized": "Sin categoría",
     "title": "Panel de Control",
     "subtitle": "Resumen y análisis del negocio",
     "welcome": "¡Bienvenido de nuevo!",

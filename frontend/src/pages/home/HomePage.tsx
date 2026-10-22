@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 
-
 import {
   Container,
   Typography,
@@ -13,7 +12,7 @@ import {
   Chip,
   Stack,
   Divider,
-  IconButton
+  IconButton,
 } from "@mui/material";
 
 import {
@@ -27,13 +26,12 @@ import {
   Email,
   LocationOn,
   WhatsApp,
-  Instagram
+  Instagram,
 } from "@mui/icons-material";
 import { useTranslation } from "react-i18next";
 
 const HomePage = () => {
   const { t } = useTranslation();
-
   const { isLoading } = useAuth();
 
   if (isLoading) {
@@ -45,11 +43,10 @@ const HomePage = () => {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
+          color: "#cbd5e1",
         }}
       >
-        <Typography color="#94a3b8">
-          Cargando...
-        </Typography>
+        <Typography>Cargando...</Typography>
       </Box>
     );
   }
@@ -57,81 +54,123 @@ const HomePage = () => {
   const features = [
     {
       icon: (
-        <Business
+        <Box
           sx={{
-            fontSize: 40,
-            color: "#8b5cf6",
+            width: 60,
+            height: 60,
+            borderRadius: 3,
+            display: "grid",
+            placeItems: "center",
+            bgcolor: "rgba(99, 102, 241, 0.12)",
+            border: "1px solid rgba(99, 102, 241, 0.28)",
+            boxShadow: "0 14px 30px rgba(99, 102, 241, 0.18)",
           }}
-        />
+        >
+          <Business sx={{ fontSize: 30, color: "#a78bfa" }} />
+        </Box>
       ),
       title: t("home.feature1Title"),
-      description:
-        t("home.feature1Description"),
+      description: t("home.feature1Description"),
     },
     {
       icon: (
-        <ShoppingCart
+        <Box
           sx={{
-            fontSize: 40,
-            color: "#8b5cf6"
+            width: 60,
+            height: 60,
+            borderRadius: 3,
+            display: "grid",
+            placeItems: "center",
+            bgcolor: "rgba(139, 92, 246, 0.12)",
+            border: "1px solid rgba(139, 92, 246, 0.28)",
+            boxShadow: "0 14px 30px rgba(139, 92, 246, 0.18)",
           }}
-        />
+        >
+          <ShoppingCart sx={{ fontSize: 30, color: "#c4b5fd" }} />
+        </Box>
       ),
       title: t("home.feature2Title"),
-      description:
-        t("home.feature2Description"),
+      description: t("home.feature2Description"),
     },
     {
       icon: (
-        <People
+        <Box
           sx={{
-            fontSize: 40,
-            color: "#8b5cf6"
+            width: 60,
+            height: 60,
+            borderRadius: 3,
+            display: "grid",
+            placeItems: "center",
+            bgcolor: "rgba(6, 182, 212, 0.12)",
+            border: "1px solid rgba(6, 182, 212, 0.28)",
+            boxShadow: "0 14px 30px rgba(6, 182, 212, 0.18)",
           }}
-        />
+        >
+          <People sx={{ fontSize: 30, color: "#67e8f9" }} />
+        </Box>
       ),
       title: t("home.feature3Title"),
-      description:
-        t("home.feature3Description"),
+      description: t("home.feature3Description"),
     },
     {
       icon: (
-        <Inventory
+        <Box
           sx={{
-            fontSize: 40,
-            color: "#8b5cf6"
+            width: 60,
+            height: 60,
+            borderRadius: 3,
+            display: "grid",
+            placeItems: "center",
+            bgcolor: "rgba(99, 102, 241, 0.12)",
+            border: "1px solid rgba(99, 102, 241, 0.28)",
+            boxShadow: "0 14px 30px rgba(99, 102, 241, 0.18)",
           }}
-        />
+        >
+          <Inventory sx={{ fontSize: 30, color: "#a78bfa" }} />
+        </Box>
       ),
-      title: t("home.feature1Title"), // Assuming this maps to a feature, reusing for example
-      description:
-        t("home.feature1Description"), // Assuming this maps to a feature, reusing for example
+      title: t("home.feature1Title"),
+      description: t("home.feature1Description"),
     },
     {
       icon: (
-        <Analytics
+        <Box
           sx={{
-            fontSize: 40,
-            color: "#8b5cf6"
+            width: 60,
+            height: 60,
+            borderRadius: 3,
+            display: "grid",
+            placeItems: "center",
+            bgcolor: "rgba(139, 92, 246, 0.12)",
+            border: "1px solid rgba(139, 92, 246, 0.28)",
+            boxShadow: "0 14px 30px rgba(139, 92, 246, 0.18)",
           }}
-        />
+        >
+          <Analytics sx={{ fontSize: 30, color: "#c4b5fd" }} />
+        </Box>
       ),
-      title: "Reportes y Analytics",
-      description:
-        "Informes detallados y métricas para tomar mejores decisiones.",
+      title: t("home.feature2Title"),
+      description: t("home.feature2Description"),
     },
     {
       icon: (
-        <Security
+        <Box
           sx={{
-            fontSize: 40,
-            color: "#8b5cf6"
+            width: 60,
+            height: 60,
+            borderRadius: 3,
+            display: "grid",
+            placeItems: "center",
+            bgcolor: "rgba(6, 182, 212, 0.12)",
+            border: "1px solid rgba(6, 182, 212, 0.28)",
+            boxShadow: "0 14px 30px rgba(6, 182, 212, 0.18)",
           }}
-        />
+        >
+          <Security sx={{ fontSize: 30, color: "#67e8f9" }} />
+        </Box>
       ),
-      title: t("home.feature3Title"), // Assuming this maps to a feature, reusing for example
-      description:
-        t("home.feature3Description"), // Assuming this maps to a feature, reusing for example
+      title: t("home.feature3Title"),
+      description: t("home.feature3Description"),
     },
   ];
 
@@ -140,66 +179,69 @@ const HomePage = () => {
       sx={{
         minHeight: "100vh",
         background:
-          "radial-gradient(circle at top left, rgba(99,102,241,0.25), transparent 30%), radial-gradient(circle at bottom right, rgba(139,92,246,0.18), transparent 30%), #050816",
-        color: "white",
+          "radial-gradient(circle at top left, rgba(99,102,241,0.24), transparent 28%), radial-gradient(circle at bottom right, rgba(6,182,212,0.17), transparent 22%), #050816",
+        color: "#f8fafc",
+        overflowX: "hidden",
       }}
     >
-      {/* HERO */}
       <Box
         sx={{
-          background:
-            "linear-gradient(135deg, rgba(15,23,42,0.95) 0%, rgba(30,41,59,0.92) 50%, rgba(88,28,135,0.85) 100%)",
-          color: "white",
-          py: { xs: 8, md: 12 },
           position: "relative",
           overflow: "hidden",
-          borderBottom:
-            "1px solid rgba(255,255,255,0.08)",
-          backdropFilter: "blur(12px)",
+          py: { xs: 7, md: 10 },
+          background:
+            "linear-gradient(135deg, rgba(7, 10, 24, 0.96) 0%, rgba(15, 23, 42, 0.94) 42%, rgba(88, 28, 135, 0.8) 100%)",
+          borderBottom: "1px solid rgba(148, 163, 184, 0.12)",
         }}
       >
-        {/* Glow */}
         <Box
           sx={{
             position: "absolute",
-            width: 500,
-            height: 500,
+            inset: "-10% -12% auto auto",
+            width: { xs: 240, md: 500 },
+            height: { xs: 240, md: 500 },
             borderRadius: "50%",
-            background:
-              "rgba(99,102,241,0.18)",
+            background: "rgba(99, 102, 241, 0.18)",
             filter: "blur(120px)",
-            top: -120,
-            right: -120,
-            zIndex: 0,
+            pointerEvents: "none",
+          }}
+        />
+        <Box
+          sx={{
+            position: "absolute",
+            inset: "auto auto -20% -8%",
+            width: { xs: 220, md: 430 },
+            height: { xs: 220, md: 430 },
+            borderRadius: "50%",
+            background: "rgba(6, 182, 212, 0.12)",
+            filter: "blur(120px)",
+            pointerEvents: "none",
           }}
         />
 
-        <Container
-          maxWidth="lg"
-          sx={{ position: "relative", zIndex: 2 }}
-        >
+        <Container maxWidth="lg" sx={{ position: "relative", zIndex: 1 }}>
           <Box
             sx={{
               display: "flex",
-              flexDirection: {
-                xs: "column",
-                md: "row",
-              },
-              gap: 4,
+              flexDirection: { xs: "column", md: "row" },
               alignItems: "center",
+              gap: { xs: 5, md: 7 },
             }}
           >
-            {/* LEFT */}
-            <Box sx={{ flex: 1 }}>
+            <Box sx={{ flex: 1, minWidth: 0 }}>
               <Chip
-                label="⚡ ERP • POS • SaaS"
+                label="⚡ ERP • POS • SaaS • PWA"
                 sx={{
                   mb: 3,
-                  bgcolor:
-                    "rgba(99,102,241,0.15)",
-                  color: "#c4b5fd",
-                  border:
-                    "1px solid rgba(255,255,255,0.08)",
+                  px: 1.75,
+                  borderRadius: 999,
+                  bgcolor: "rgba(99, 102, 241, 0.12)",
+                  color: "#ddd6fe",
+                  border: "1px solid rgba(255,255,255,0.12)",
+                  fontWeight: 700,
+                  letterSpacing: "0.06em",
+                  textTransform: "uppercase",
+                  fontSize: "0.72rem",
                 }}
               />
 
@@ -207,76 +249,65 @@ const HomePage = () => {
                 variant="h1"
                 component="h1"
                 sx={{
-                  fontSize: {
-                    xs: "3rem",
-                    md: "5rem",
-                  },
-                  fontWeight: 800,
                   mb: 2,
-                  lineHeight: 1.1,
+                  fontSize: { xs: "2.9rem", sm: "3.8rem", md: "5.2rem" },
+                  lineHeight: 0.96,
+                  letterSpacing: "-0.06em",
+                  fontWeight: 900,
                   background:
-                    "linear-gradient(90deg,#ffffff,#a5b4fc,#c084fc)",
+                    "linear-gradient(135deg, #f8fafc 0%, #c4b5fd 38%, #67e8f9 100%)",
                   WebkitBackgroundClip: "text",
-                  WebkitTextFillColor:
-                    "transparent",
-                  letterSpacing: "0.05em",
-                  textShadow:
-                    "0 0 25px rgba(99,102,241,0.35)",
+                  WebkitTextFillColor: "transparent",
+                  textWrap: "balance",
                 }}
               >
-                💠 HAITIBIZ
+                HAITIBIZ ERP
               </Typography>
 
               <Typography
                 variant="h4"
                 sx={{
                   mb: 3,
-                  color: "#cbd5e1",
-                  fontWeight: 300,
+                  color: "#dbeafe",
+                  fontWeight: 500,
+                  lineHeight: 1.25,
+                  letterSpacing: "-0.04em",
                 }}
-              > 
+              >
                 {t("home.heroSubtitle")}
               </Typography>
 
               <Typography
                 variant="body1"
                 sx={{
-                  mb: 5,
-                  color: "#94a3b8",
-                  fontSize: "1.1rem",
+                  mb: 4,
+                  maxWidth: 660,
+                  color: "#cbd5e1",
+                  fontSize: { xs: "1rem", md: "1.08rem" },
                   lineHeight: 1.8,
-                  maxWidth: 650,
                 }}
-              > 
+              >
                 {t("home.feature1Description")} {t("home.feature2Description")} {t("home.feature3Description")}
               </Typography>
 
-              <Stack
-                direction={{
-                  xs: "column",
-                  sm: "row",
-                }}
-                spacing={2}
-              >
+              <Stack direction={{ xs: "column", sm: "row" }} spacing={2}>
                 <Button
                   component={Link}
                   to="/register"
                   variant="contained"
                   size="large"
                   sx={{
-                    background:
-                      "linear-gradient(135deg,#6366f1,#8b5cf6)",
-                    px: 5,
+                    borderRadius: 3,
+                    px: 4,
                     py: 1.7,
-                    borderRadius: "14px",
-                    fontWeight: 700,
-                    fontSize: "1rem",
-                    boxShadow:
-                      "0 0 25px rgba(99,102,241,0.45)",
-
+                    fontWeight: 800,
+                    textTransform: "none",
+                    background: "linear-gradient(135deg, #6366f1 0%, #8b5cf6 52%, #06b6d4 100%)",
+                    boxShadow: "0 18px 45px rgba(99, 102, 241, 0.48)",
+                    transition: "transform 0.2s ease, box-shadow 0.2s ease",
                     "&:hover": {
-                      transform:
-                        "translateY(-3px)",
+                      transform: "translateY(-2px)",
+                      boxShadow: "0 22px 48px rgba(99, 102, 241, 0.56)",
                     },
                   }}
                 >
@@ -289,17 +320,18 @@ const HomePage = () => {
                   variant="outlined"
                   size="large"
                   sx={{
-                    borderColor:
-                      "rgba(255,255,255,0.2)",
-                    color: "white",
-                    px: 5,
+                    borderRadius: 3,
+                    px: 4,
                     py: 1.7,
-                    borderRadius: "14px",
-
+                    color: "white",
+                    borderColor: "rgba(255,255,255,0.18)",
+                    textTransform: "none",
+                    fontWeight: 800,
+                    background: "rgba(15, 23, 42, 0.32)",
+                    transition: "all 0.2s ease",
                     "&:hover": {
-                      borderColor: "#8b5cf6",
-                      bgcolor:
-                        "rgba(255,255,255,0.05)",
+                      borderColor: "rgba(139, 92, 246, 0.7)",
+                      background: "rgba(255,255,255,0.04)",
                     },
                   }}
                 >
@@ -308,134 +340,179 @@ const HomePage = () => {
               </Stack>
             </Box>
 
-            {/* RIGHT */}
-            <Box sx={{ flex: 1 }}>
-              <Box
+            <Box sx={{ flex: 1, width: "100%", maxWidth: 520, minWidth: 0 }}>
+              <Paper
+                elevation={0}
                 sx={{
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  height: {
-                    xs: 320,
-                    md: 450,
+                  p: { xs: 2.2, md: 3 },
+                  borderRadius: 5,
+                  background: "rgba(15, 23, 42, 0.78)",
+                  border: "1px solid rgba(148, 163, 184, 0.18)",
+                  boxShadow: "0 32px 80px rgba(15, 23, 42, 0.56)",
+                  backdropFilter: "blur(18px)",
+                  position: "relative",
+                  overflow: "hidden",
+                  "&::before": {
+                    content: '""',
+                    position: "absolute",
+                    inset: 0,
+                    background:
+                      "linear-gradient(135deg, rgba(99,102,241,0.15), transparent 35%, rgba(6,182,212,0.10) 100%)",
+                    pointerEvents: "none",
                   },
                 }}
               >
-                <Paper
-                  elevation={0}
-                  sx={{
-                    p: 5,
-                    borderRadius: "28px",
-                    background:
-                      "rgba(15,23,42,0.75)",
-                    border:
-                      "1px solid rgba(255,255,255,0.08)",
-                    backdropFilter:
-                      "blur(18px)",
-                    width: "100%",
-                    maxWidth: 430,
-                    boxShadow:
-                      "0 0 40px rgba(99,102,241,0.25)",
-                  }}
-                >
-                  <Typography
-                    variant="h1"
+                <Box sx={{ position: "relative", zIndex: 1 }}>
+                  <Box
                     sx={{
-                      textAlign: "center",
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      px: 1,
                       mb: 2,
                     }}
                   >
-                    ⚡
-                  </Typography>
+                    <Typography sx={{ fontWeight: 700, color: "#e2e8f0" }}>Insights</Typography>
+                    <Box sx={{ display: "flex", gap: 1 }}>
+                      <Box sx={{ width: 10, height: 10, borderRadius: "50%", bgcolor: "#22c55e" }} />
+                      <Box sx={{ width: 10, height: 10, borderRadius: "50%", bgcolor: "#f59e0b" }} />
+                      <Box sx={{ width: 10, height: 10, borderRadius: "50%", bgcolor: "#6366f1" }} />
+                    </Box>
+                  </Box>
 
-                  <Typography
-                    variant="h5"
+                  <Box
                     sx={{
-                      textAlign: "center",
-                      fontWeight: 700,
-                      mb: 2,
-                      color: "white",
+                      display: "grid",
+                      gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+                      gap: 1.5,
+                      mb: 3,
                     }}
                   >
-                    ERP Inteligente
-                  </Typography>
+                    {[
+                      { label: "Sales", value: "$89.4K", color: "#a78bfa" },
+                      { label: "Orders", value: "1,280", color: "#67e8f9" },
+                      { label: "Profit", value: "24.8%", color: "#34d399" },
+                    ].map((item) => (
+                      <Box
+                        key={item.label}
+                        sx={{
+                          p: 1.5,
+                          borderRadius: 3,
+                          bgcolor: "rgba(15, 23, 42, 0.75)",
+                          border: "1px solid rgba(148, 163, 184, 0.12)",
+                          minHeight: 94,
+                        }}
+                      >
+                        <Typography sx={{ color: "#94a3b8", fontSize: 12, mb: 1 }}>
+                          {item.label}
+                        </Typography>
+                        <Typography sx={{ color: "white", fontWeight: 800, fontSize: 20 }}>
+                          {item.value}
+                        </Typography>
+                        <Box sx={{ mt: 1.5, height: 6, borderRadius: 999, bgcolor: "rgba(148,163,184,0.12)" }}>
+                          <Box sx={{ width: "75%", height: "100%", borderRadius: 999, bgcolor: item.color }} />
+                        </Box>
+                      </Box>
+                    ))}
+                  </Box>
 
-                  <Typography
-                    variant="body1"
+                  <Box
                     sx={{
-                      textAlign: "center",
-                      color: "#94a3b8",
-                      mb: 4,
-                      lineHeight: 1.7,
+                      borderRadius: 4,
+                      background: "linear-gradient(180deg, rgba(15,23,42,0.82), rgba(30,41,59,0.8))",
+                      border: "1px solid rgba(148, 163, 184, 0.12)",
+                      p: 2,
+                      boxShadow: "inset 0 1px 0 rgba(255,255,255,0.03)",
                     }}
                   >
-                    Plataforma cloud moderna con
-                    soporte PWA, sincronización en
-                    tiempo real y acceso desde
-                    cualquier dispositivo.
-                  </Typography>
-
-                  <Stack
-                    component={"div"}
-                    direction="row"
-                    spacing={1}
-                    sx={{ justifyContent: "center" }}
-                  >
-                    <Chip
-                      label="PWA"
+                    <Box
                       sx={{
-                        bgcolor: "#6366f1",
-                        color: "white",
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        mb: 2,
                       }}
-                    />
+                    >
+                      <Typography sx={{ color: "#cbd5e1", fontWeight: 700 }}>Performance</Typography>
+                      <Chip
+                        label="Live"
+                        size="small"
+                        sx={{
+                          bgcolor: "rgba(16,185,129,0.14)",
+                          color: "#86efac",
+                          borderRadius: 999,
+                          fontWeight: 700,
+                        }}
+                      />
+                    </Box>
 
-                    <Chip
-                      label="Cloud"
+                    <Box
                       sx={{
-                        bgcolor: "#8b5cf6",
-                        color: "white",
+                        position: "relative",
+                        height: 170,
+                        borderRadius: 3,
+                        overflow: "hidden",
+                        background:
+                          "linear-gradient(180deg, rgba(99,102,241,0.18), rgba(15,23,42,0.08)), rgba(15,23,42,0.4)",
                       }}
-                    />
+                    >
+                      <Box
+                        sx={{
+                          position: "absolute",
+                          inset: 0,
+                          background:
+                            "linear-gradient(transparent 0%, rgba(148,163,184,0.08) 50%, transparent 100%)",
+                          backgroundSize: "100% 25%",
+                        }}
+                      />
+                      <Box
+                        sx={{
+                          position: "absolute",
+                          left: 12,
+                          right: 12,
+                          bottom: 18,
+                          height: 94,
+                          borderRadius: "12px 12px 0 0",
+                          background:
+                            "linear-gradient(180deg, rgba(99,102,241,0.28), rgba(6,182,212,0.12))",
+                          clipPath:
+                            "polygon(0% 100%, 0% 62%, 16% 59%, 24% 48%, 38% 55%, 52% 23%, 66% 40%, 84% 30%, 100% 8%, 100% 100%)",
+                        }}
+                      />
+                    </Box>
 
-                    <Chip
-                      label="Offline"
-                      sx={{
-                        bgcolor: "#10b981",
-                        color: "white",
-                      }}
-                    />
-                  </Stack>
-                </Paper>
-              </Box>
+                    <Stack direction="row" spacing={2} sx={{ mt: 2 }}>
+                      <Box sx={{ flex: 1 }}>
+                        <Typography sx={{ color: "#94a3b8", fontSize: 12 }}>Revenue</Typography>
+                        <Typography sx={{ color: "#f8fafc", fontWeight: 700 }}>$273K</Typography>
+                      </Box>
+                      <Box sx={{ flex: 1 }}>
+                        <Typography sx={{ color: "#94a3b8", fontSize: 12 }}>Conversion</Typography>
+                        <Typography sx={{ color: "#f8fafc", fontWeight: 700 }}>8.2%</Typography>
+                      </Box>
+                    </Stack>
+                  </Box>
+                </Box>
+              </Paper>
             </Box>
           </Box>
         </Container>
       </Box>
 
-      {/* FEATURES */}
-      <Container
-        maxWidth="lg"
-        sx={{ py: { xs: 8, md: 12 } }}
-      >
-        <Box
-          sx={{
-            textAlign: "center",
-            mb: 8,
-          }}
-        >
+      <Container maxWidth="lg" sx={{ py: { xs: 7, md: 11 } }}>
+        <Box sx={{ textAlign: "center", mb: 6 }}>
           <Typography
             variant="h2"
             sx={{
-              fontWeight: 800,
-              mb: 3,
               color: "white",
-            }} >
+              fontWeight: 800,
+              letterSpacing: "-0.04em",
+              mb: 2,
+            }}
+          >
             {t("home.featuresTitle")}
           </Typography>
-
-          <Typography
-            variant="h6"
-            sx={{ color: "#94a3b8", maxWidth: 700, mx: "auto", lineHeight: 1.7 }} >
+          <Typography sx={{ color: "#94a3b8", maxWidth: 720, mx: "auto", lineHeight: 1.8 }}>
             {t("home.heroSubtitle")}
           </Typography>
         </Box>
@@ -443,12 +520,8 @@ const HomePage = () => {
         <Box
           sx={{
             display: "grid",
-            gridTemplateColumns: {
-              xs: "1fr",
-              sm: "repeat(2, 1fr)",
-              md: "repeat(3, 1fr)",
-            },
-            gap: 4,
+            gridTemplateColumns: { xs: "1fr", sm: "repeat(2, minmax(0, 1fr))", md: "repeat(3, minmax(0, 1fr))" },
+            gap: 3,
           }}
         >
           {features.map((feature, index) => (
@@ -456,53 +529,25 @@ const HomePage = () => {
               key={index}
               sx={{
                 height: "100%",
-                borderRadius: "24px",
-                background:
-                  "rgba(15,23,42,0.75)",
-                border:
-                  "1px solid rgba(255,255,255,0.06)",
-                backdropFilter: "blur(16px)",
-                transition: "0.35s",
+                background: "rgba(15, 23, 42, 0.72)",
+                borderRadius: 4,
+                border: "1px solid rgba(148,163,184,0.12)",
+                boxShadow: "0 20px 45px rgba(15, 23, 42, 0.26)",
+                transition: "transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease",
                 color: "white",
-
                 "&:hover": {
-                  transform:
-                    "translateY(-10px)",
-                  boxShadow:
-                    "0 0 35px rgba(99,102,241,0.35)",
-                  border:
-                    "1px solid rgba(99,102,241,0.4)",
+                  transform: "translateY(-8px)",
+                  borderColor: "rgba(99, 102, 241, 0.45)",
+                  boxShadow: "0 28px 60px rgba(99, 102, 241, 0.16)",
                 },
               }}
             >
-              <CardContent
-                sx={{
-                  p: 4,
-                  textAlign: "center",
-                }}
-              >
-                <Box sx={{ mb: 3 }}>
-                  {feature.icon}
-                </Box>
-
-                <Typography
-                  variant="h5"
-                  sx={{
-                    fontWeight: 700,
-                    mb: 2,
-                    color: "white",
-                  }}
-                >
+              <CardContent sx={{ p: 3.5, textAlign: "left" }}>
+                <Box sx={{ mb: 2.5 }}>{feature.icon}</Box>
+                <Typography variant="h5" sx={{ color: "white", fontWeight: 700, mb: 1.5 }}>
                   {feature.title}
                 </Typography>
-
-                <Typography
-                  variant="body1"
-                  sx={{
-                    color: "#94a3b8",
-                    lineHeight: 1.8,
-                  }}
-                >
+                <Typography sx={{ color: "#94a3b8", lineHeight: 1.8, fontSize: "0.97rem" }}>
                   {feature.description}
                 </Typography>
               </CardContent>
@@ -511,58 +556,36 @@ const HomePage = () => {
         </Box>
       </Container>
 
-      {/* CTA */}
       <Box
         sx={{
-          background:
-            "linear-gradient(135deg,#0f172a,#111827,#312e81)",
-          color: "white",
-          py: { xs: 8, md: 10 },
-          borderTop:
-            "1px solid rgba(255,255,255,0.08)",
-          borderBottom:
-            "1px solid rgba(255,255,255,0.08)",
+          py: { xs: 7, md: 10 },
+          background: "linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(30, 41, 59, 0.9) 32%, rgba(49, 46, 129, 0.9) 100%)",
+          borderTop: "1px solid rgba(148,163,184,0.12)",
+          borderBottom: "1px solid rgba(148,163,184,0.12)",
         }}
       >
-        <Container
-          maxWidth="md"
-          sx={{ textAlign: "center" }}
-        >
-          <Typography
-            variant="h3"
-            sx={{
-              fontWeight: 800,
-              mb: 3,
-            }}
-          > {t("home.getStarted")}
+        <Container maxWidth="md" sx={{ textAlign: "center" }}>
+          <Typography variant="h3" sx={{ color: "white", fontWeight: 800, mb: 2, letterSpacing: "-0.04em" }}>
+            {t("home.getStarted")}
           </Typography>
-
-          <Typography
-            variant="h6"
-            sx={{ mb: 5, color: "#cbd5e1", fontWeight: 300 }} >
+          <Typography sx={{ color: "#dbeafe", mb: 4, lineHeight: 1.7, fontSize: { xs: "1rem", md: "1.2rem" } }}>
             {t("home.heroSubtitle")}
           </Typography>
 
-          <Stack
-            direction={{
-              xs: "column",
-              sm: "row",
-            }}
-            spacing={2}
-            sx={{ justifyContent: "center" }}
-          >
+          <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ justifyContent: "center" }}>
             <Button
               component={Link}
               to="/register"
               variant="contained"
               size="large"
               sx={{
-                background:
-                  "linear-gradient(135deg,#6366f1,#8b5cf6)",
-                px: 6,
-                py: 2,
-                borderRadius: "14px",
-                fontWeight: 700,
+                borderRadius: 3,
+                px: 4,
+                py: 1.8,
+                fontWeight: 800,
+                textTransform: "none",
+                background: "linear-gradient(135deg, #6366f1 0%, #8b5cf6 48%, #06b6d4 100%)",
+                boxShadow: "0 18px 40px rgba(99, 102, 241, 0.35)",
               }}
             >
               {t("auth.createAccount")}
@@ -574,12 +597,18 @@ const HomePage = () => {
               variant="outlined"
               size="large"
               sx={{
-                borderColor:
-                  "rgba(255,255,255,0.2)",
+                borderRadius: 3,
+                px: 4,
+                py: 1.8,
+                fontWeight: 800,
+                textTransform: "none",
                 color: "white",
-                px: 6,
-                py: 2,
-                borderRadius: "14px",
+                borderColor: "rgba(255,255,255,0.2)",
+                background: "rgba(17, 24, 39, 0.2)",
+                "&:hover": {
+                  borderColor: "rgba(255,255,255,0.35)",
+                  background: "rgba(255,255,255,0.04)",
+                },
               }}
             >
               {t("home.contactUs")}
@@ -588,184 +617,77 @@ const HomePage = () => {
         </Container>
       </Box>
 
-      {/* FOOTER */}
-      <Box
-        sx={{
-          background:
-            "linear-gradient(to bottom,#020617,#050816)",
-          color: "white",
-          py: 6,
-          borderTop:
-            "1px solid rgba(255,255,255,0.06)",
-        }}
-      >
+      <Box sx={{ background: "linear-gradient(180deg, #020617 0%, #050816 100%)", py: { xs: 5, md: 6 } }}>
         <Container maxWidth="lg">
           <Box
             sx={{
               display: "flex",
-              flexDirection: {
-                xs: "column",
-                md: "row",
-              },
+              flexDirection: { xs: "column", md: "row" },
               gap: 4,
+              alignItems: { xs: "flex-start", md: "flex-start" },
             }}
           >
-            <Box sx={{ flex: 1 }}>
-              <Typography
-                variant="h5"
-                sx={{
-                  fontWeight: 800,
-                  mb: 2,
-                }}
-              >
-                💠 HAITIBIZ
+            <Box sx={{ flex: 1.2, minWidth: 0 }}>
+              <Typography variant="h5" sx={{ color: "white", fontWeight: 800, mb: 2 }}>
+                HAITIBIZ
               </Typography>
-
-              <Typography
-                variant="body1"
-                sx={{
-                  color: "#94a3b8",
-                  lineHeight: 1.8,
-                  mb: 3,
-                }}
-              > 
+              <Typography sx={{ color: "#94a3b8", lineHeight: 1.8, maxWidth: 520 }}>
                 {t("home.heroSubtitle")}
               </Typography>
 
-              <Stack
-                direction="row"
-                spacing={1}
-              >
-                <Chip
-                  label="v1.0.0"
-                  sx={{
-                    bgcolor: "#6366f1",
-                    color: "white",
-                  }}
-                />
-
-                <Chip
-                  label="PWA Ready"
-                  sx={{
-                    bgcolor: "#10b981",
-                    color: "white",
-                  }}
-                />
+              <Stack direction="row" spacing={1.25} sx={{ mt: 3 }}>
+                <Chip label="v1.0.0" sx={{ bgcolor: "rgba(99,102,241,0.22)", color: "white", borderRadius: 999 }} />
+                <Chip label="PWA Ready" sx={{ bgcolor: "rgba(16,185,129,0.18)", color: "#bbf7d0", borderRadius: 999 }} />
               </Stack>
             </Box>
 
-            <Box sx={{ flex: 1 }}>
-              <Typography
-                variant="h6"
-                sx={{
-                  fontWeight: 700,
-                  mb: 2,
-                }}
-              > {t("navigation.publicNavbar.contact")}
-              </Typography> 
+            <Box sx={{ flex: 1, minWidth: 0 }}>
+              <Typography variant="h6" sx={{ color: "white", fontWeight: 700, mb: 2 }}>
+                {t("navigation.publicNavbar.contact")}
+              </Typography>
 
               <Stack spacing={2}>
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 1,
-                  }}
-                >
-                  <Email
-                    sx={{
-                      color: "#8b5cf6",
-                    }}
-                  />
-
-                  <Typography
-                    sx={{
-                      color: "#94a3b8",
-                    }}
-                  >
-                    soporte@haitibiz.com
-                  </Typography>
+                <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
+                  <Email sx={{ color: "#8b5cf6" }} />
+                  <Typography sx={{ color: "#cbd5e1" }}>soporte@haitibiz.com</Typography>
                 </Box>
 
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 1,
-                  }}
-                >
-                  <Phone
-                    sx={{
-                      color: "#8b5cf6",
-                    }}
-                  />
-
-                  <Typography
-                    sx={{
-                      color: "#94a3b8",
-                    }}
-                  >
-                    +54 9 341 XXX XXXX
-                  </Typography>
+                <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
+                  <Phone sx={{ color: "#8b5cf6" }} />
+                  <Typography sx={{ color: "#cbd5e1" }}>+54 9 341 XXX XXXX</Typography>
                 </Box>
 
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 1,
-                  }}
-                >
-                  <LocationOn
-                    sx={{
-                      color: "#8b5cf6",
-                    }}
-                  />
-
-                  <Typography
-                    sx={{
-                      color: "#94a3b8",
-                    }}
-                  >
-                    Rosario, Santa Fe, Argentina
-                  </Typography>
+                <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, flexWrap: "wrap" }}>
+                  <LocationOn sx={{ color: "#8b5cf6" }} />
+                  <Typography sx={{ color: "#cbd5e1" }}>Rosario, Santa Fe, Argentina</Typography>
                   <IconButton
-                  component="a"
-                  href="https://wa.me/5493417401354" // Reemplaza con tu número
-                  target="_blank"
-                  sx={{ color: '#4caf50', '&:hover': { color: '#66bb6a' } }}
-                >
-                  <WhatsApp />
-                </IconButton>
-                <IconButton
-                  component="a"
-                  href="https://www.instagram.com/mdeetch?igsh=MXc2MW5zNzFscWY0eg%3D%3D&utm_source=qr" // Reemplaza con tu usuario
-                  target="_blank"
-                  sx={{ color: '#f48fb1', '&:hover': { color: '#f8bbd0' } }}
-                >
-                  <Instagram />
-                </IconButton>
+                    component="a"
+                    href="https://wa.me/5493417401354"
+                    target="_blank"
+                    rel="noreferrer"
+                    sx={{ color: "#4ade80", p: 0.6, bgcolor: "rgba(74, 222, 128, 0.12)" }}
+                  >
+                    <WhatsApp />
+                  </IconButton>
+                  <IconButton
+                    component="a"
+                    href="https://www.instagram.com/mdeetch?igsh=MXc2MW5zNzFscWY0eg%3D%3D&utm_source=qr"
+                    target="_blank"
+                    rel="noreferrer"
+                    sx={{ color: "#f9a8d4", p: 0.6, bgcolor: "rgba(249, 168, 212, 0.12)" }}
+                  >
+                    <Instagram />
+                  </IconButton>
                 </Box>
               </Stack>
             </Box>
           </Box>
 
-          <Divider
-            sx={{
-              my: 4,
-              bgcolor:
-                "rgba(255,255,255,0.08)",
-            }}
-          />
+          <Divider sx={{ my: 4, borderColor: "rgba(148,163,184,0.14)" }} />
 
-          <Typography
-             sx={{
-           textAlign: "center",
-            color: "#64748b",
-            }}
-                        >
-              © 2026 HAITIBIZ ERP. {t("home.rightsReserved")}
-                       </Typography>
+          <Typography sx={{ color: "#64748b", textAlign: "center" }}>
+            © 2026 HAITIBIZ ERP. {t("home.rightsReserved")}
+          </Typography>
         </Container>
       </Box>
     </Box>

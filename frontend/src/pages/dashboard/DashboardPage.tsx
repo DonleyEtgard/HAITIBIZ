@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import Container from '@mui/material/Container';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import { CircularProgress, Button } from '@mui/material';
+import { Alert, CircularProgress, Button } from '@mui/material';
 
 
 // Features
@@ -27,21 +27,9 @@ const stockHook = useStockMovements();
 
 const salesHook = useSales();
 
-const sales = useMemo(() => {
-  const rawSales = salesHook?.sales as any;
-  if (Array.isArray(rawSales)) return rawSales; // Soporta array directo
-  if (rawSales && Array.isArray(rawSales.data)) return rawSales.data; // Soporta { success, data }
-  return []; // Devuelve array vacío si no hay datos válidos
-}, [salesHook?.sales]); 
-
-const movements = useMemo(() => {
-  const rawMovements = stockHook?.movements as any;
-  if (Array.isArray(rawMovements)) return rawMovements;
-  if (rawMovements && typeof rawMovements === 'object' && 'data' in rawMovements && Array.isArray(rawMovements.data)) {
-    return rawMovements.data;
-  }
-  return [];
-}, [stockHook?.movements]);
+// The services return validated arrays; API envelope handling stays in sales.service.
+const sales = salesHook.sales;
+const movements = stockHook.movements;
 
 const salesLoading = salesHook?.loading ?? false;
 const stockLoading = stockHook?.loading ?? false;
@@ -301,23 +289,25 @@ dailySales: {
         border: '1px solid', 
         borderColor: 'divider' 
       }}>
-        <Typography variant="overline" sx={{ color: 'blue', fontWeight: 700, letterSpacing: 1.8, display: 'block' }}>
+        <Typography variant="overline" sx={{ color: 'primary.main', fontWeight: 700, letterSpacing: 1.8, display: 'block', textAlign: 'left' }}>
           {t("dashboard.welcome")}
         </Typography>
-        <Typography variant="h4" sx={{ fontWeight: 800, color: 'blue', mt: 1 }}>
+        <Typography variant="h4" sx={{ fontWeight: 800, color: 'primary.main', mt: 1, textAlign: 'left' }}>
           📊 {t("dashboard.title")}
         </Typography>
-        <Typography variant="body2" sx={{ color: '#ffffff', mt: 1 }}>
+        <Typography variant="body2" sx={{ color: 'text.secondary', mt: 1 }}>
           {t("dashboard.subtitle")} — {new Date().toLocaleString()}
         </Typography>
       </Box>
+
+      {salesHook.error && <Alert severity="error" sx={{ mb: 3 }}>{salesHook.error}</Alert>}
 
       {/* KPI ROW 1 */}
       <Box
         sx={{
           display: 'grid',
           gridTemplateColumns: {
-            xs: '1fr',
+            xs: '1fr 1fr',
             sm: '1fr 1fr',
             lg: '1fr 1fr 1fr',
           },
@@ -355,7 +345,7 @@ dailySales: {
         sx={{
           display: 'grid',
           gridTemplateColumns: {
-            xs: '1fr',
+            xs: '1fr 1fr',
             sm: '1fr 1fr',
             lg: '1fr 1fr 1fr 1fr',
           },

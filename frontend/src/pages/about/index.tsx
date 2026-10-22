@@ -1,7 +1,7 @@
 
 const AboutPage = () => {
   return (
-    <div className="p-6 space-y-8 text-on-surface">
+    <div className="about-page p-6 space-y-8 text-on-surface">
 
       {/* ================= HEADER ================= */}
       <div className="space-y-2">
@@ -102,7 +102,7 @@ const AboutPage = () => {
         </p>
 
       </div>
-          <div className="p-6 space-y-8 text-on-surface">
+          <div className="about-content p-6 space-y-8 text-on-surface">
 
       {/* ================= HEADER ================= */}
       <div className="space-y-2">

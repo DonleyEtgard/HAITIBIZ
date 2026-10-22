@@ -1,5 +1,6 @@
 {
   "navigation": {
+    "pageTitles": { "roles": "Gestion des rôles", "users": "Administration des utilisateurs", "products": "Gestion des produits", "sales": "Tableau des ventes", "customers": "Répertoire clients", "stock": "Gestion des stocks", "reports": "Rapports de ventes", "subscription": "Abonnement" },
     "publicNavbar": {
       "home": "Accueil",
       "about": "À propos",
@@ -87,6 +88,10 @@
 
 
   "dashboard": {
+    "completed": "Terminées", "pending": "En attente", "cancelled": "Annulées",
+    "criticalStock": "Stock faible", "manageAlerts": "Voir les alertes", "noCriticalStock": "Aucun produit n'est sous le seuil de stock.",
+    "noRecentActivity": "Aucune vente n'a encore été enregistrée.", "sale": "Vente", "financeNote": "Les montants utilisent les ventes et mouvements chargés ; l'activité récente conserve la devise de chaque vente.",
+    "productCategories": "Produits par catégorie", "customerDebt": "Dette", "newSale": "Enregistrer une vente", "newProduct": "Créer un produit", "viewStock": "Voir le stock", "newCustomer": "Gérer les clients", "uncategorized": "Sans catégorie",
     "title": "Tableau de Bord",
     "subtitle": "Vue d'ensemble et analyses de l'entreprise",
     "welcome": "Bon retour !",

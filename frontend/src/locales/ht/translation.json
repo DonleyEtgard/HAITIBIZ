@@ -1,5 +1,6 @@
 {
   "navigation": {
+    "pageTitles": { "roles": "Jesyon wòl", "users": "Administrasyon itilizatè", "products": "Jesyon pwodwi", "sales": "Tablo lavant", "customers": "Anyè kliyan", "stock": "Kontwòl envantè", "reports": "Rapò lavant", "subscription": "Abònman" },
     "publicNavbar": {
       "home": "Akèy",
       "about": "Konsènan",
@@ -85,6 +86,10 @@
   },
 
   "dashboard": {
+    "completed": "Fini", "pending": "An atant", "cancelled": "Anile",
+    "criticalStock": "Stock ba", "manageAlerts": "Gade alèt yo", "noCriticalStock": "Pa gen pwodwi ki anba nivo stock la.",
+    "noRecentActivity": "Pa gen vant ki anrejistre ankò.", "sale": "Vant", "financeNote": "Montan yo sèvi ak lavant ak mouvman stock ki chaje yo; dènye aktivite a montre lajan chak vant.",
+    "productCategories": "Pwodwi pa kategori", "customerDebt": "Dèt", "newSale": "Anrejistre yon vant", "newProduct": "Kreye yon pwodwi", "viewStock": "Gade envantè", "newCustomer": "Jere kliyan", "uncategorized": "San kategori",
     "title": "Tablo Kontwòl",
     "subtitle": "Rezime ak analiz biznis la",
     "welcome": "Byenveni ankò!",
