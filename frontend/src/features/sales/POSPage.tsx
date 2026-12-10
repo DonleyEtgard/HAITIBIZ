@@ -28,6 +28,7 @@ import TextField from "@mui/material/TextField";
 import RefreshIcon from "@mui/icons-material/Refresh";
 import PointOfSaleIcon from "@mui/icons-material/PointOfSale";
 import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
+import { getImageUrl, handleImageError } from "@/utils/imageUrl";
 
 type CartItem = {
   product: any;
@@ -45,8 +46,6 @@ const [search, setSearch] = useState("");
   const [paymentMethod, setPaymentMethod] = useState<"cash" | "card" | "transfer">("cash");
   const [amountPaid, setAmountPaid] = useState(0);
   
-  const API_URL = import.meta.env.VITE_API_BASE_URL || "";
-  const BASE_URL = API_URL.replace("/api", "");
 
   const filteredProducts = products.filter((p) => {
     const term = search.toLowerCase().trim();
@@ -362,22 +361,12 @@ const [search, setSearch] = useState("");
     }}
   >
     <img
-    src={
-      p.images?.[0]
-       ? p.images[0].startsWith("http")
-        ? p.images[0]
-        : `${BASE_URL}${p.images[0]}`
-      : "/placeholder.png"
-     }
+    src={getImageUrl(p.images?.[0])}
+    onError={handleImageError}
     alt={p.name}
     onLoad={() =>
     console.log("IMG OK:", p.images?.[0])
     }
-    onError={() =>
-
-     console.log("IMG ERROR:", p.images?.[0])
-    
-   }
   style={{
     width: "100%",
     height: "100%",

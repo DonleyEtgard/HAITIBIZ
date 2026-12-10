@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import cors from "cors";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
+import { createHash, timingSafeEqual } from "crypto";
 
 // ================= ROUTES =================
 import userRoutes from "./routes/user";
@@ -13,7 +14,7 @@ import saleRoutes from "./routes/sale";
 import stockRoutes from "./routes/stockMovement";
 import saleItem from "./routes/saleItem"; 
 import dashboardRoutes from "./routes/dashboard";
-import { mercadoPagoWebhook } from "./routes/user/controllers"; 
+import { mercadoPagoWebhook, requestPasswordResetController } from "./routes/user/controllers"; 
 
 // ================= MIDDLEWARES =================
 import { authenticateFirebase } from "./middlewares/authenticateFirebase";
@@ -118,6 +119,37 @@ app.use((req, res, next) => {
 });
 
 app.post("/api/payments/mercadopago/webhook", mercadoPagoWebhook);
+app.post("/api/auth/password-reset", requestPasswordResetController);
+
+const recentBrevoEvents = new Map<string, number>();
+app.post("/api/webhooks/brevo", (req, res) => {
+  const secret = process.env.BREVO_WEBHOOK_SECRET;
+  const supplied = String(req.get("x-brevo-webhook-secret") || "");
+  if (!secret) return res.status(503).json({ success: false, message: "Webhook is not configured" });
+  const expectedBuffer = Buffer.from(secret);
+  const suppliedBuffer = Buffer.from(supplied);
+  if (expectedBuffer.length !== suppliedBuffer.length || !timingSafeEqual(expectedBuffer, suppliedBuffer)) {
+    return res.status(401).json({ success: false, message: "Unauthorized" });
+  }
+
+  const events = Array.isArray(req.body) ? req.body : [req.body];
+  const now = Date.now();
+  for (const event of events) {
+    if (!event || typeof event !== "object" || typeof (event.event || event.type) !== "string") {
+      return res.status(400).json({ success: false, message: "Invalid event payload" });
+    }
+    const id = String(event.id || event.messageId || event["message-id"] || "");
+    const eventKey = createHash("sha256")
+      .update(`${event.event || event.type}:${id}:${event.ts || event.time || JSON.stringify(event)}`)
+      .digest("hex");
+    if (recentBrevoEvents.has(eventKey)) continue;
+    recentBrevoEvents.set(eventKey, now);
+    console.info("Brevo webhook event", { type: event.event || event.type, eventKey });
+  }
+  for (const [key, timestamp] of recentBrevoEvents) if (now - timestamp > 24 * 60 * 60 * 1000) recentBrevoEvents.delete(key);
+  while (recentBrevoEvents.size > 10000) recentBrevoEvents.delete(recentBrevoEvents.keys().next().value!);
+  return res.sendStatus(204);
+});
 // ============================================================================
 // HEALTH CHECK
 // ============================================================================

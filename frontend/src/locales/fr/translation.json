@@ -47,6 +47,7 @@
     "processing": "Traitement en cours...",
     "quickAccess": "Accès rapide",
     "dontHaveAccount": "Vous n'avez pas de compte ?",
+    "haveAccount": "Vous avez déjà un compte ?",
     "createAccount": "Créer un compte",
 
     "pleaseEnterEmail": "Veuillez saisir votre adresse e-mail",

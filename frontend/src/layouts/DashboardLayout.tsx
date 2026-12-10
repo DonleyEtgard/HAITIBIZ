@@ -41,11 +41,11 @@ const DashboardLayout = () => {
 
   if (!user && location.pathname.startsWith("/app")) return null;
 
-  return <div className="flex h-screen w-full overflow-hidden bg-background text-on-surface">
+  return <div className="flex h-[100dvh] min-h-screen w-full overflow-hidden bg-background text-on-surface">
     <Sidebar isOpen={open} onClose={() => setOpen(false)} onLogout={handleLogout} />
     <div className="flex h-full min-w-0 flex-1 flex-col">
       <Navbar title={pageTitle} Name={user?.name || user?.email || "Usuario"} onToggleSidebar={() => setOpen((current) => !current)} onLogout={handleLogout} />
-      <main className="min-w-0 flex-1 overflow-y-auto overflow-x-hidden p-3 sm:p-4 md:p-6"><Outlet /></main>
+      <main className="min-w-0 flex-1 overflow-y-auto p-3 sm:p-4 md:p-6"><Outlet /></main>
     </div>
   </div>;
 };

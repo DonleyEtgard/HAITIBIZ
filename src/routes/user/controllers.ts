@@ -1,9 +1,32 @@
 import axios from "axios";
-import type { Response } from "express";
+import type { Request, Response } from "express";
 import admin from "../../firebase";
 import User from "../../models/User";
 import Payment from "../../models/Payment";
 import type { AuthRequest } from "../../types/auth";
+
+export const sendBrevoEmail = async (to: string, subject: string, htmlContent: string) => {
+  const apiKey = process.env.BREVO_API_KEY;
+  const senderEmail = process.env.EMAIL_FROM;
+  if (!apiKey || !senderEmail) throw new Error("Brevo email is not configured");
+  await axios.post("https://api.brevo.com/v3/smtp/email", {
+    sender: { email: senderEmail, name: process.env.BREVO_SENDER_NAME || "HAITIBIZ" },
+    to: [{ email: to }], subject, htmlContent,
+  }, { headers: { "api-key": apiKey, "content-type": "application/json", accept: "application/json" }, timeout: 10000 });
+};
+
+export const requestPasswordResetController = async (req: Request, res: Response) => {
+  const email = String(req.body?.email || "").trim().toLowerCase();
+  if (!email || !/^\S+@\S+\.\S+$/.test(email)) return res.status(400).json({ success: false, message: "Invalid email" });
+  try {
+    const link = await admin.auth().generatePasswordResetLink(email, { url: `${process.env.FRONTEND_URL || process.env.VITE_APP_URL || "https://haitibiz.onrender.com"}/login` });
+    await sendBrevoEmail(email, "Restablecer contraseña", `<p>Solicitaste restablecer tu contraseña.</p><p><a href="${link}">Crear una contraseña nueva</a></p>`);
+  } catch (error: any) {
+    // Keep a generic response to avoid exposing whether an account exists or Brevo details.
+    if (error?.code !== "auth/user-not-found") console.error("Password reset email could not be sent");
+  }
+  return res.status(200).json({ success: true, message: "Si el correo está registrado, recibirás instrucciones." });
+};
 
 // ============================================================================
 // AUTHENTICATION CONTROLLERS
@@ -227,6 +250,16 @@ export const registerController = async (
     newUser.ownerAdmin = newUser._id;
     await newUser.save();
 
+    try {
+      const verificationLink = await admin.auth().generateEmailVerificationLink(
+        email,
+        { url: `${process.env.FRONTEND_URL || process.env.VITE_APP_URL || "https://haitibiz.onrender.com"}/verify-email` }
+      );
+      await sendBrevoEmail(email, "Verifica tu correo de HAITIBIZ", `<p>Hola ${String(name).replace(/[<>&"']/g, "")}, confirma tu correo:</p><p><a href="${verificationLink}">Verificar correo</a></p>`);
+    } catch {
+      console.error("Registration verification email could not be sent");
+    }
+
     // ===================================================================
     // RESPONSE
     // ===================================================================
@@ -337,18 +370,49 @@ export const createEmployeeController = async (
       return res.status(403).json({ success: false, message: "Invalid role for creation.", error: "FORBIDDEN_ROLE" });
     }
 
+    const normalizedEmail = String(email).trim().toLowerCase();
+    const ownerAdminId = req.dbUser.role === "admin"
+      ? req.dbUser._id
+      : (role === "employee" ? req.body.ownerAdmin : (req.body.ownerAdmin || req.dbUser._id));
+
+    if (role === "employee" && (!ownerAdminId || !await User.exists({ _id: ownerAdminId, role: "admin" }))) {
+      return res.status(400).json({
+        success: false,
+        message: "A valid admin must own this employee account.",
+        error: "INVALID_OWNER_ADMIN",
+      });
+    }
+
+    let firebaseAccount;
+    try {
+      firebaseAccount = await admin.auth().getUser(firebaseUid);
+    } catch {
+      return res.status(400).json({ success: false, message: "Firebase account was not found.", error: "INVALID_FIREBASE_USER" });
+    }
+
+    if (firebaseAccount.email?.trim().toLowerCase() !== normalizedEmail) {
+      return res.status(400).json({ success: false, message: "Firebase email does not match the submitted email.", error: "EMAIL_MISMATCH" });
+    }
+
     // ================================================================
     // CHECK EXISTING USER
     // ================================================================
 
     const existingUser = await User.findOne({
       $or: [
-        { email },
+        { email: normalizedEmail },
         { firebaseUid }
       ],
     });
 
     if (existingUser) {
+      const sameRequest = String(existingUser.firebaseUid) === String(firebaseUid)
+        && existingUser.email.trim().toLowerCase() === normalizedEmail
+        && existingUser.role === role
+        && String(existingUser.ownerAdmin || "") === String(ownerAdminId || "");
+      if (sameRequest) {
+        return res.status(200).json({ success: true, message: "Employee already created", data: { user: existingUser } });
+      }
       return res.status(409).json({
         success: false,
         message: "User already exists",
@@ -362,7 +426,7 @@ export const createEmployeeController = async (
 
  const employee = new User({
   firebaseUid,
-  email,
+  email: normalizedEmail,
   name,
   lastName,
 
@@ -379,7 +443,7 @@ export const createEmployeeController = async (
     postalCode: address?.postalCode || "",
   },
 
-  isVerified: true,
+  isVerified: firebaseAccount.emailVerified,
 
   isActive: isActive ?? true,
 
@@ -392,10 +456,7 @@ subscriptionStatus:
 
   createdBy: req.dbUser._id,
 
-  ownerAdmin:
-    req.dbUser.role === "superadmin"
-      ? req.body.ownerAdmin || req.dbUser.ownerAdmin || req.dbUser._id
-      : req.dbUser._id
+  ownerAdmin: ownerAdminId
 });
 
     await employee.save();

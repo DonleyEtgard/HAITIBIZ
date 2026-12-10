@@ -278,7 +278,6 @@ dailySales: {
        maxWidth="xl"
        sx={{
         py: { xs: 2, md: 4 },
-        overflow: 'hidden',
        }}
    >
       <Box sx={{ 
@@ -307,9 +306,9 @@ dailySales: {
         sx={{
           display: 'grid',
           gridTemplateColumns: {
-            xs: '1fr 1fr',
+            xs: '1fr',
             sm: '1fr 1fr',
-            lg: '1fr 1fr 1fr',
+            lg: 'repeat(3, minmax(0, 1fr))',
           },
           gap: 3,
           mb: 4,
@@ -345,9 +344,9 @@ dailySales: {
         sx={{
           display: 'grid',
           gridTemplateColumns: {
-            xs: '1fr 1fr',
+            xs: '1fr',
             sm: '1fr 1fr',
-            lg: '1fr 1fr 1fr 1fr',
+            lg: 'repeat(4, minmax(0, 1fr))',
           },
           gap: 3,
           mb: 4,
@@ -398,7 +397,7 @@ dailySales: {
           display: 'grid',
           gridTemplateColumns: {
             xs: '1fr',
-            lg: '2fr 1fr',
+            lg: 'minmax(0, 2fr) minmax(0, 1fr)',
           },
           gap: 3,
           mb: 4,
@@ -428,7 +427,7 @@ dailySales: {
           display: 'grid',
           gridTemplateColumns: {
             xs: '1fr',
-            lg: '1fr 1fr',
+            lg: 'repeat(2, minmax(0, 1fr))',
           },
           gap: 3,
           mb: 4,
@@ -469,7 +468,7 @@ dailySales: {
           display: 'grid',
           gridTemplateColumns: {
             xs: '1fr',
-            lg: '2fr 1fr',
+            lg: 'minmax(0, 2fr) minmax(0, 1fr)',
           },
           gap: 3,
         }}

@@ -20,7 +20,8 @@ import {
 import {
   getTicket,
   sendTicketWhatsApp,
-  sendTicketTelegram
+  sendTicketTelegram,
+  sendTicketEmail
 } from "./ticket.controllers";
 
 const router = express.Router();
@@ -76,6 +77,11 @@ router.post(
 router.post(
   "/ticket/send-telegram",
   sendTicketTelegram
+);
+
+router.post(
+  "/ticket/send-email",
+  sendTicketEmail
 );
 
 

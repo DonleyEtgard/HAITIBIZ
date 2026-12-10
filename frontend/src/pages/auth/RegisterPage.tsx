@@ -1,6 +1,3 @@
-// ============================================================================
-// REGISTER PAGE - Professional ERP Onboarding
-// ============================================================================
 
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
@@ -107,9 +104,9 @@ const RegisterPage: React.FC = () => {
           )}
 
           {/* FORM */}
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="auth-form space-y-6">
             <div className="form-grid-2">
-              <label htmlFor="name">
+              <label htmlFor="name" className="auth-field">
                 {t("register.firstName")}
                 <input
                   id="name"
@@ -120,7 +117,7 @@ const RegisterPage: React.FC = () => {
                   required
                 />
               </label>
-              <label htmlFor="lastName">
+              <label htmlFor="lastName" className="auth-field">
                 {t("register.lastName")}
                 <input
                   id="lastName"
@@ -133,7 +130,7 @@ const RegisterPage: React.FC = () => {
               </label>
             </div>
 
-            <label htmlFor="email">
+            <label htmlFor="email" className="auth-field">
               {t("register.emailAddress")}
               <input
                 id="email"
@@ -146,7 +143,7 @@ const RegisterPage: React.FC = () => {
             </label>
 
             {/* ADDRESS SECTION */}
-            <label htmlFor="address">
+            <label htmlFor="address" className="auth-field">
               {t("register.fullAddress")}
               <input
                 id="address"
@@ -160,7 +157,7 @@ const RegisterPage: React.FC = () => {
             </label>
 
             <div className="form-grid-2">
-              <label htmlFor="city">
+              <label htmlFor="city" className="auth-field">
                 {t("register.city")}
                 <input
                   id="city"
@@ -171,7 +168,7 @@ const RegisterPage: React.FC = () => {
                   required
                 />
               </label>
-              <label htmlFor="zipCode">
+              <label htmlFor="zipCode" className="auth-field">
                 {t("register.zipCode")}
                 <input
                   id="zipCode"
@@ -185,7 +182,7 @@ const RegisterPage: React.FC = () => {
             </div>
 
             <div className="form-grid-2">
-              <label htmlFor="password">
+              <label htmlFor="password" className="auth-field">
                 <div className="flex justify-between items-center w-full">
                   <span>{t("auth.password")}</span>
                   <button
@@ -206,7 +203,7 @@ const RegisterPage: React.FC = () => {
                 />
               </label>
 
-              <label htmlFor="confirmPassword">
+              <label htmlFor="confirmPassword" className="auth-field">
                 <div className="flex justify-between items-center w-full">
                   <span>{t("register.confirmPassword")}</span>
                   <button
@@ -228,19 +225,29 @@ const RegisterPage: React.FC = () => {
               </label>
             </div>
 
-            <button type="submit" disabled={isLoading} aria-busy={isLoading} className="mt-4">
-              {isLoading ? t("register.provisioningWorkspace") : t("register.registerButton")}
-            </button>
+            <button
+               type="submit"
+                disabled={isLoading}
+                aria-busy={isLoading}
+                className="w-full mt-4 py-2.5 rounded-xl bg-blue-600 text-white font-medium
+                 hover:bg-blue-700 transition
+                active:scale-[0.98]
+               disabled:opacity-50"
+      >
+               {isLoading ? t("register.provisioningWorkspace") : t("register.registerButton")}
+         </button>
           </form>
 
           <p className="mt-8 text-center text-slate-400 text-sm font-medium">
-            {t("auth.dontHaveAccount")}{" "}
-            <button 
-              onClick={() => navigate("/login")} 
-              className="text-blue-400 hover:text-blue-300 font-bold transition-colors underline underline-offset-4"
-              style={{ background: 'none', boxShadow: 'none', width: 'auto', padding: 0, display: 'inline', transform: 'none' }}
-            >
-              {t("register.signIn")}
+            {t("auth.haveAccount")} {" "}
+           <button
+             onClick={() => navigate("/login")}
+              className="w-full py-2.5 rounded-xl bg-blue-600 text-white font-medium 
+                hover:bg-blue-700 transition 
+                active:scale-[0.98]
+                disabled:opacity-50"
+             >
+            {t("register.signIn")}
             </button>
           </p>
         </div>

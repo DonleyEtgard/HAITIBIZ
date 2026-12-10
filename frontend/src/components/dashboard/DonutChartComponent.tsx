@@ -33,7 +33,8 @@ export const DonutChartComponent = ({ title, series, labels }: DonutChartProps) 
   return (
     <Card
       sx={{
-        p: 3,
+        p: { xs: 2, sm: 3 },
+        minWidth: 0,
         borderRadius: 4,
         border: '1px solid',
         borderColor: 'divider',

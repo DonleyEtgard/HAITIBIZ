@@ -6,9 +6,12 @@ import type { SelectChangeEvent } from "@mui/material";
 import SaveIcon from "@mui/icons-material/Save";
 import CancelIcon from "@mui/icons-material/Cancel";
 import { useAuth } from "../../context/AuthContext";
-import { createUserWithEmailAndPassword } from "firebase/auth";
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword, getAuth } from "firebase/auth";
+import { deleteApp, initializeApp } from "firebase/app";
 import * as API from "../../services/users.service";
 import { auth } from "../../firebase/config";
+import { sendEmailVerificationEmail } from "../../firebase/auth";
+import { api } from "../../services/api";
 import SkeletonLoader from "../../components/common/SkeletonLoader";
 
 
@@ -18,13 +21,16 @@ const UserForm = () => {
 
   const isEdit = Boolean(id);
 
-  const { user: currentUser } = useAuth();
+  const { user: currentUser, firebaseUser } = useAuth();
   const navigate = useNavigate();
 
   const isOwnProfile = isEdit && currentUser?._id === id;
 
   const [loading, setLoading] = useState(false);
   const [loadingUser, setLoadingUser] = useState(false);
+  const [pendingEmployeeUid, setPendingEmployeeUid] = useState("");
+  const [verificationSent, setVerificationSent] = useState(false);
+  const [admins, setAdmins] = useState<API.User[]>([]);
 
   const pageRef = useRef<HTMLDivElement>(null);
 
@@ -37,6 +43,7 @@ const UserForm = () => {
     isActive: true,
     plan: "free" as API.PlanType,
     phone: "",    
+    ownerAdmin: "",
     address: {
       street: "",
       number: "",
@@ -54,6 +61,27 @@ const UserForm = () => {
   const canManageUsers =
     currentUser?.role === "admin" ||
     currentUser?.role === "superadmin";
+
+  useEffect(() => {
+    if (currentUser?.role !== "superadmin" || isEdit) return;
+    let cancelled = false;
+    const loadAdmins = async () => {
+      try {
+        const first = await API.getUsers(1, 100);
+        const firstData = first.data;
+        const users = [...(firstData?.users || [])];
+        for (let page = 2; page <= (firstData?.pagination.pages || 1); page += 1) {
+          const result = await API.getUsers(page, 100);
+          users.push(...(result.data?.users || []));
+        }
+        if (!cancelled) setAdmins(users.filter((item) => item.role === "admin"));
+      } catch (error) {
+        console.error("Unable to load admin accounts", error);
+      }
+    };
+    void loadAdmins();
+    return () => { cancelled = true; };
+  }, [currentUser?.role, isEdit]);
 
   const canAssignRole = (role: API.UserRole) => {
     if (!currentUser) return false;
@@ -101,6 +129,7 @@ const UserForm = () => {
           role: user.role || "employee",
           isActive: user.isActive ?? true,
           plan: user.plan || "free",
+          ownerAdmin: user.ownerAdmin || "",
           phone: user.phone || "",          
           address: {
             street: user.address?.street || "",
@@ -191,6 +220,11 @@ const UserForm = () => {
       return false;
     }
 
+    if (!isEdit && form.role === "employee" && currentUser?.role === "superadmin" && !form.ownerAdmin) {
+      alert("Selecciona el administrador responsable del empleado.");
+      return false;
+    }
+
     if (isOwnProfile && !form.isActive) {
       alert(t("users.forms.selfDisable"));
       return false;
@@ -223,8 +257,10 @@ const handleSubmit = async () => {
       const {
         password,
         email, // no se actualiza
+        ownerAdmin,
         ...updatePayload
       } = payload;
+      void ownerAdmin;
 
       await API.updateUser(
         id,
@@ -235,25 +271,47 @@ const handleSubmit = async () => {
 
     } else {
 
-      const userCredential =
-        await createUserWithEmailAndPassword(
-          auth,
-          form.email,
-          form.password
-        );
+      if (!firebaseUser || !currentUser) throw new Error("La sesión del administrador no está disponible.");
+      const adminToken = await firebaseUser.getIdToken(true);
 
-      const firebaseUser =
-        userCredential.user;
+      let employeeUid = pendingEmployeeUid;
+      if (!employeeUid) {
+        const secondaryApp = initializeApp(auth.app.options, `employee-creation-${Date.now()}`);
+        try {
+          const secondaryAuth = getAuth(secondaryApp);
+          const credential = await createUserWithEmailAndPassword(secondaryAuth, form.email, form.password);
+          employeeUid = credential.user.uid;
+          setPendingEmployeeUid(employeeUid);
+          await sendEmailVerificationEmail(credential.user);
+          setVerificationSent(true);
+        } finally {
+          await deleteApp(secondaryApp);
+        }
+      } else if (!verificationSent) {
+        const secondaryApp = initializeApp(auth.app.options, `employee-retry-${Date.now()}`);
+        try {
+          const secondaryAuth = getAuth(secondaryApp);
+          const credential = await signInWithEmailAndPassword(secondaryAuth, form.email, form.password);
+          if (credential.user.uid !== employeeUid) throw new Error("La cuenta de Firebase no coincide con la cuenta pendiente.");
+          await credential.user.reload();
+          if (!credential.user.emailVerified) await sendEmailVerificationEmail(credential.user);
+          setVerificationSent(true);
+        } finally {
+          await deleteApp(secondaryApp);
+        }
+      }
 
       const {
         password,
-        ...employeePayload
+        ...employeeData
       } = form;
-
-      await API.createEmployee({
-        ...employeePayload,
-        firebaseUid:
-          firebaseUser.uid,
+      const employeePayload = {
+        ...employeeData,
+        firebaseUid: employeeUid,
+        ...(form.role === "employee" && currentUser.role === "superadmin" ? { ownerAdmin: form.ownerAdmin } : {}),
+      };
+      await api.post("/users/employees", employeePayload, {
+        headers: { Authorization: `Bearer ${adminToken}` },
       });
 
       alert(t("users.forms.created"));
@@ -334,6 +392,17 @@ const handleSubmit = async () => {
                   size="medium"
                 />
               </Grid>
+
+              {!isEdit && currentUser?.role === "superadmin" && form.role === "employee" && (
+                <Grid size={12}>
+                  <FormControl fullWidth required>
+                    <InputLabel id="owner-admin-label">Administrador responsable</InputLabel>
+                    <Select labelId="owner-admin-label" label="Administrador responsable" name="ownerAdmin" value={form.ownerAdmin} onChange={(event) => setForm((prev) => ({ ...prev, ownerAdmin: event.target.value }))}>
+                      {admins.map((adminUser) => <MenuItem key={adminUser._id} value={adminUser._id}>{adminUser.name} {adminUser.lastName} ({adminUser.email})</MenuItem>)}
+                    </Select>
+                  </FormControl>
+                </Grid>
+              )}
               <Grid size={{ xs: 12, sm: 6 }}>
                 <TextField
                   fullWidth

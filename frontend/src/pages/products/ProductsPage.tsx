@@ -19,6 +19,7 @@ import {
 import AddIcon from "@mui/icons-material/Add";
 import RefreshIcon from "@mui/icons-material/Refresh";
 import { useTranslation } from "react-i18next";
+import { getImageUrl, handleImageError } from "@/utils/imageUrl";
 
 
 export type Product = {
@@ -40,7 +41,6 @@ const ProductsPage = () => {
   const navigate = useNavigate();
   const { t } = useTranslation();
 
-  const API_URL = import.meta.env.VITE_API_BASE_URL || "";
   const placeholder = `https://placehold.co/600x400?text=${t("products.list.placeholderImage")}`;
 
   const loadProducts = async () => {
@@ -284,13 +284,8 @@ return (
           >
             <img
             
-            src={
-              p.images?.[0]
-              ? p.images[0].startsWith("http")
-              ? p.images[0]
-              : `${API_URL.replace("/api","")}${p.images[0]}`
-             : placeholder
-           }
+            src={getImageUrl(p.images?.[0] || placeholder)}
+            onError={handleImageError}
               alt={p.name}
               style={{
                 width: "100%",

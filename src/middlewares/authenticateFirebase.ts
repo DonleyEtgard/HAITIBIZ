@@ -52,7 +52,7 @@ export const authenticateFirebase = async (
 
     let decodedToken: FirebaseDecoded;
     try {
-      decodedToken = await admin.auth().verifyIdToken(token);
+      decodedToken = await admin.auth().verifyIdToken(token, true);
     } catch (error: any) {
       const errorCode = error.code || "INVALID_TOKEN";
 
@@ -95,6 +95,14 @@ export const authenticateFirebase = async (
       );
 
       if (found) {
+        if (found.isActive === false) {
+          return res.status(403).json({
+            success: false,
+            message: "Account is inactive",
+            error: "USER_INACTIVE",
+          });
+        }
+
         // Sincronización automática de verificación de email
         if (decodedToken.email_verified && !found.isVerified) {
           found.isVerified = true;

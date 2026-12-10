@@ -22,11 +22,7 @@ const getCustomerScope = async (req: AuthRequest, extra: Record<string, any> = {
 
   return {
     ...extra,
-    $or: [
-      { ownerAdmin },
-      { createdBy: { $in: orgUserIds } },
-      { user: { $in: orgUserIds } },
-    ],
+    user: { $in: orgUserIds },
   };
 };
 
@@ -36,8 +32,6 @@ export const createCustomer = async (
   res: Response
 ) => {
   try {
-    console.log("BODY:", req.body);
-    console.log("DB USER:", req.dbUser);
     const {
       name,
       email,
@@ -93,8 +87,6 @@ export const createCustomer = async (
       isActive,
 
       user: userId,
-      createdBy: userId,
-      ownerAdmin: getOwnerAdmin(req),
     });
 
     res.status(201).json(customer);
@@ -174,13 +166,18 @@ export const updateCustomer = async (
   try {
     const { id } = req.params;
 
-    console.log("SCOPE:", await getCustomerScope(req, { _id: id }));
-    console.log("USER:", req.dbUser);
+    const { name, email, phone, address, isActive } = req.body;
+    const updates: Record<string, unknown> = {};
+    if (name !== undefined) updates.name = name;
+    if (email !== undefined) updates.email = email;
+    if (phone !== undefined) updates.phone = phone;
+    if (address !== undefined) updates.address = address;
+    if (isActive !== undefined) updates.isActive = isActive;
     const customer = await Customer.findOneAndUpdate(
       await getCustomerScope(req, {
         _id: id,
       }),
-      req.body,
+      { $set: updates },
       {
         new: true,
       }

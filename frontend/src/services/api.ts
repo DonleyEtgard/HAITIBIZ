@@ -46,7 +46,7 @@ api.interceptors.request.use(
         delete config.headers["Content-Type"];
       }
 
-      if (token) {
+      if (token && !config.headers.Authorization) {
         config.headers.Authorization = `Bearer ${token}`;
       }
 

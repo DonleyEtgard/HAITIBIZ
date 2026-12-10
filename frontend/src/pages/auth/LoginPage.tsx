@@ -109,7 +109,19 @@ const LoginPage: React.FC = () => {
         err
       );
 
-      setFormError(err instanceof Error ? err.message : t("auth.loginFailed"));
+      const code = typeof err === "object" && err !== null && "code" in err
+        ? String((err as { code: unknown }).code)
+        : "";
+      const invalidCredentials = "El correo electrónico o la contraseña son incorrectos. Verifica tus datos e inténtalo nuevamente.";
+      const messages: Record<string, string> = {
+        "auth/invalid-credential": invalidCredentials,
+        "auth/wrong-password": invalidCredentials,
+        "auth/user-not-found": invalidCredentials,
+        "auth/invalid-email": invalidCredentials,
+        "auth/too-many-requests": "Demasiados intentos fallidos. Por seguridad, intenta de nuevo en unos minutos.",
+        "auth/network-request-failed": "Error de conexión. Verifica tu acceso a internet.",
+      };
+      setFormError(messages[code] || "Ocurrió un error al iniciar sesión. Inténtalo de nuevo.");
     }
   };
 
@@ -145,8 +157,8 @@ const LoginPage: React.FC = () => {
           )}
 
           {/* FORM */}
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <label htmlFor="email">
+          <form onSubmit={handleSubmit} className="auth-form space-y-6">
+            <label htmlFor="email" className="auth-field">
               {t("auth.emailAddress")}
               <input
                 id="email"
@@ -159,7 +171,7 @@ const LoginPage: React.FC = () => {
               />
             </label>
 
-            <label htmlFor="password">
+            <label htmlFor="password" className="auth-field">
               <div className="flex justify-between items-center w-full">
                 <span>{t("auth.password")}</span>
                 <button
@@ -190,30 +202,35 @@ const LoginPage: React.FC = () => {
               </div>
             </label>
 
-            <button type="submit" disabled={isLoading} aria-busy={isLoading} className="mt-4">
-              {isLoading ? (
-                <div className="flex items-center gap-2">
-                  <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  <span>{t("auth.processing")}</span>
-                </div>
-              ) : (
-                t("auth.login")
-              )}
-            </button>
+           <button
+             type="submit" disabled={isLoading} aria-busy={isLoading}
+             className="w-full mt-4 py-2.5 rounded-xl bg-blue-600 text-white font-medium
+             hover:bg-blue-700 transition active:scale-[0.98] disabled:opacity-50"
+            >
+          {isLoading ? ( <div className="flex items-center gap-2">
+            <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+            <span>{t("auth.processing")}</span>
+            </div>
+            ) : ( t("auth.login")
+           )}
+         </button>
+
+            <p className="mt-8 text-center text-slate-400 text-sm font-medium">
+                {t("auth.dontHaveAccount")}{" "}
+              <button
+                onClick={() => navigate("/register")}
+                className="w-full py-2.5 rounded-xl bg-blue-600 text-white font-medium 
+                 hover:bg-blue-700 transition 
+                active:scale-[0.98]
+                disabled:opacity-50"
+               >
+            {t("auth.createAccount")}
+          </button>
+          </p>
           </form>
 
         </div>
 
-        <p className="mt-8 text-center text-slate-400 text-sm font-medium">
-          {t("auth.dontHaveAccount")}{" "}
-          <button
-            onClick={() => navigate("/register")}
-            className="text-blue-400 hover:text-blue-300 font-bold transition-colors underline underline-offset-4"
-            style={{ background: 'none', boxShadow: 'none', width: 'auto', padding: 0, display: 'inline', transform: 'none' }}
-          >
-            {t("auth.createAccount")}
-          </button>
-        </p>
       </div>
     </div>
   );

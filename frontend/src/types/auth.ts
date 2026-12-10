@@ -1,39 +1,8 @@
 import type { User as FirebaseUser } from "firebase/auth";
-
-export type UserRole = "superadmin" | "admin" | "employee" ;
-
-export type SubscriptionPlan = "free" | "basic" | "active" | "suspended";
-
-export interface UserAddress {
-  street?: string;
-  number?: string;
-  city?: string;
-  state?: string;
-  country?: string;
-  postalCode?: string;
-}
-
-export interface DBUser {
-  _id: string;
-  firebaseUid: string;
-  name: string;
-  lastName: string;
-  email: string;
-  role: UserRole;
-  ownerAdmin?: string;
-  createdBy?: string;
-  plan: SubscriptionPlan;
-  address: UserAddress;
-  image?: string;
-  isVerified: boolean;
-  isActive: boolean;
-  subscriptionStart?: string;
-  subscriptionEnd?: string;
-  subscriptionPaid: boolean;
-  lastPaymentQR?: string;
-  createdAt: string;
-  updatedAt: string;
-}
+import type { User as DBUser, UserRole } from "../services/users.service";
+export type { User as DBUser } from "../services/users.service";
+export type { UserRole } from "../services/users.service";
+export type UserAddress = import("../services/users.service").Address;
 
 export interface AppUser extends DBUser {
   firebaseToken?: string;

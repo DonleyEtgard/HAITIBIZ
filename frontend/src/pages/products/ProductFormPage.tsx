@@ -24,6 +24,7 @@ import SkeletonLoader from "../../components/common/SkeletonLoader";
 import DeleteIcon from "@mui/icons-material/Delete";
 import PhotoCamera from "@mui/icons-material/PhotoCamera";
 import { useTranslation } from "react-i18next";
+import { getImageUrl, handleImageError } from "@/utils/imageUrl";
 
 
 const ProductFormPage = () => {
@@ -281,8 +282,9 @@ const ProductFormPage = () => {
            {existingImages.map((img, index) => (
            <Box key={`existing-${index}`}>
            <img
-            src={img}
+            src={getImageUrl(img)}
             alt={`preview-${index}`}
+            onError={handleImageError}
             style={{
             width: "100%",
             height: "100%",
@@ -297,6 +299,7 @@ const ProductFormPage = () => {
                 <img
                   src={image.preview}
                   alt={`preview-new-${index}`}
+                  onError={handleImageError}
                   style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: 8 }}
                 />
                 <IconButton

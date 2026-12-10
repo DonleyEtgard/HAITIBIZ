@@ -49,7 +49,6 @@ export const registerUser = async (email: string, password: string) => {
       email,
       password
     );
-    await sendEmailVerification(credential.user, actionCodeSettings);
     return credential;
   } catch (error) {
     throw error;

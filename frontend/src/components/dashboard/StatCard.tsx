@@ -16,7 +16,8 @@ export const StatCard = ({ title, value, icon, trend, color = '#6366f1' }: StatC
   return (
     <Card
       sx={{
-        p: 3,
+        p: { xs: 2, sm: 3 },
+        minWidth: 0,
         height: '100%',
         borderRadius: 4,
         border: '1px solid',

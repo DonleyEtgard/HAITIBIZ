@@ -21,6 +21,7 @@
   },
   "homepage": "https://github.com/DonleyEtgard/UAI-WEB2-CUATRI#readme",
   "dependencies": {
+    "@getbrevo/brevo": "^6.2.0",
     "axios": "^1.18.1",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",

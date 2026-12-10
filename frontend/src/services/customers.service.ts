@@ -18,7 +18,6 @@ export interface Customer {
   _id?: string;
 
   name: string;
-  lastName?: string;
 
   address?: string;
   email?: string;
@@ -35,8 +34,6 @@ export interface Customer {
   isActive?: boolean;
 
   user?: string;
-  createdBy?: string;
-  ownerAdmin?: string;
 
   createdAt?: string;
   updatedAt?: string;

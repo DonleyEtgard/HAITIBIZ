@@ -3,7 +3,6 @@ import type { User as FirebaseUser } from "firebase/auth";
 
 import { loginUser, registerUser, logoutUser, observeAuth,
   getFirebaseIdToken, sendEmailVerificationEmail,
-  forgotPassword as firebaseForgotPassword,
 } from "../firebase/auth";
 import API from "../services/api";
 
@@ -530,7 +529,7 @@ export const AuthProvider: React.FC<
   const sendPasswordReset = async (email: string) => {
     try {
       setError(null);
-      await firebaseForgotPassword(email);
+      await API.post("/auth/password-reset", { email });
     } catch (err: any) {
       setError(err?.message || "Error al enviar el correo de recuperación");
       throw err;
