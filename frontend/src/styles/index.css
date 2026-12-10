@@ -603,6 +603,48 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 button:disabled { cursor: not-allowed; opacity: .65; }
 
+@layer components {
+  .public-actions select,
+  .public-actions select option,
+  .public-actions [role="combobox"],
+  .public-actions [role="listbox"] [role="option"],
+  .public-actions .MuiSelect-select,
+  .public-actions .MuiMenuItem-root {
+    background-color: #1c1c21 !important;
+    color: #e4e2e4 !important;
+    -webkit-text-fill-color: #e4e2e4 !important;
+    color-scheme: dark;
+  }
+
+  .table-container {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .table th,
+  .table td {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 640px) {
+    .table th:first-child,
+    .table td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      background-color: var(--surface);
+      box-shadow: 2px 0 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .table th:first-child {
+      background-color: var(--surface-2);
+    }
+  }
+}
+
 @media (max-width: 900px) {
   .public-navbar { padding: 0 1rem; }
   .public-navbar-inner { gap: .5rem; }
@@ -860,4 +902,64 @@ button:disabled { cursor: not-allowed; opacity: .65; }
     font-size: 12px;
   }
 
+}
+
+/* =========================================================
+   MOBILE FIRST / CELULARES (HASTA 640px)
+========================================================= */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+@media (max-width: 640px) {
+  /* Evita desbordes en grids y contenedores flex */
+  .form-grid-2,
+  .form-grid-3,
+  .register-grid,
+  .address-grid,
+  .address-grid-main,
+  .form-grid-main {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px;
+  }
+
+  /* Permite que hijos en flex/grid se encojan bien */
+  .public-actions,
+  .public-links,
+  .form-container,
+  .card,
+  .summary-card {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Botones cómodos al tacto y sin desbordarse */
+  button,
+  .btn,
+  .submit,
+  .submit-btn,
+  .social-btn,
+  .public-cta {
+    max-width: 100%;
+    min-height: 44px;
+  }
+
+  /* Inputs, selects y textareas legibles en celular sin estirar controles compactos */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+    max-width: 100%;
+  }
+
+  .form-container input,
+  .form-container select,
+  .form-container textarea,
+  .auth-field input,
+  .auth-field select,
+  .auth-field textarea {
+    width: 100%;
+  }
 }

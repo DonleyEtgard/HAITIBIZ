@@ -1,8 +1,9 @@
 {
   "name": "HAITIBIZ ERP - Sistema de Gestión Empresarial",
-  "short_name": "HAITIBIZ ERP",
+  "short_name": "HAITIBIZ",
   "description": "Sistema ERP, POS y SaaS profesional para gestión de ventas, productos, clientes e inventario",
   "start_url": "/",
+  "id": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
