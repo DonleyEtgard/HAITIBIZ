@@ -250,16 +250,6 @@ export const registerController = async (
     newUser.ownerAdmin = newUser._id;
     await newUser.save();
 
-    try {
-      const verificationLink = await admin.auth().generateEmailVerificationLink(
-        email,
-        { url: `${process.env.FRONTEND_URL || process.env.VITE_APP_URL || "https://haitibiz.onrender.com"}/verify-email` }
-      );
-      await sendBrevoEmail(email, "Verifica tu correo de HAITIBIZ", `<p>Hola ${String(name).replace(/[<>&"']/g, "")}, confirma tu correo:</p><p><a href="${verificationLink}">Verificar correo</a></p>`);
-    } catch {
-      console.error("Registration verification email could not be sent");
-    }
-
     // ===================================================================
     // RESPONSE
     // ===================================================================
@@ -1286,6 +1276,163 @@ export const deleteUserController = async (
       message: error.message,
     });
 
+  }
+};
+
+
+export const sendVerificationEmailController = async (
+  req: AuthRequest,
+  res: Response
+) => {
+  try {
+    // ================================================================
+    // AUTHENTICATION VALIDATION
+    // ================================================================
+
+    if (!req.firebaseUser?.uid) {
+      return res.status(401).json({
+        success: false,
+        message: "Not authenticated",
+        error: "NO_AUTH",
+      });
+    }
+
+    // ================================================================
+    // GET AUTHENTICATED FIREBASE ACCOUNT
+    // ================================================================
+
+    const firebaseUser = await admin
+      .auth()
+      .getUser(req.firebaseUser.uid);
+
+    if (!firebaseUser.email) {
+      return res.status(400).json({
+        success: false,
+        message: "Firebase account does not have an email address.",
+        error: "EMAIL_NOT_FOUND",
+      });
+    }
+
+    const normalizedEmail = firebaseUser.email
+      .trim()
+      .toLowerCase();
+
+    // ================================================================
+    // OPTIONAL EMAIL VALIDATION
+    // ================================================================
+
+    if (req.body?.email) {
+      const requestedEmail = String(req.body.email)
+        .trim()
+        .toLowerCase();
+
+      if (requestedEmail !== normalizedEmail) {
+        return res.status(400).json({
+          success: false,
+          message: "Email does not match the authenticated account.",
+          error: "EMAIL_MISMATCH",
+        });
+      }
+    }
+
+    // ================================================================
+    // CHECK VERIFICATION STATUS
+    // ================================================================
+
+    if (firebaseUser.emailVerified) {
+      return res.status(400).json({
+        success: false,
+        message: "Email already verified.",
+        error: "EMAIL_ALREADY_VERIFIED",
+      });
+    }
+
+    // ================================================================
+    // GENERATE FIREBASE VERIFICATION LINK
+    // ================================================================
+
+    const frontendUrl = (
+      process.env.FRONTEND_URL ||
+      process.env.VITE_APP_URL ||
+      "https://haitibiz.onrender.com"
+    ).replace(/\/$/, "");
+
+    const verificationUrl = `${frontendUrl}/verify-email`;
+
+    const verificationLink = await admin
+      .auth()
+      .generateEmailVerificationLink(
+        normalizedEmail,
+        {
+          url: verificationUrl,
+          handleCodeInApp: false,
+        }
+      );
+
+    // ================================================================
+    // SEND VERIFICATION EMAIL THROUGH BREVO
+    // ================================================================
+
+    await sendBrevoEmail(
+      normalizedEmail,
+      "Verifica tu cuenta HAITIBIZ",
+      `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto;">
+          <h2>Bienvenido a HAITIBIZ</h2>
+
+          <p>Gracias por registrarte en HAITIBIZ.</p>
+
+          <p>
+            Para activar tu cuenta, verificá tu dirección de correo electrónico
+            haciendo clic en el siguiente botón:
+          </p>
+
+          <p style="margin: 30px 0;">
+            <a
+              href="${verificationLink}"
+              style="
+                background-color: #2563eb;
+                color: #ffffff;
+                padding: 14px 24px;
+                text-decoration: none;
+                border-radius: 8px;
+                display: inline-block;
+                font-weight: bold;
+              "
+            >
+              Verificar mi cuenta
+            </a>
+          </p>
+
+          <p>
+            Si no creaste una cuenta en HAITIBIZ, podés ignorar este mensaje.
+          </p>
+
+          <p>El equipo de HAITIBIZ</p>
+        </div>
+      `
+    );
+
+    // ================================================================
+    // SUCCESS RESPONSE
+    // ================================================================
+
+    return res.status(200).json({
+      success: true,
+      message: "Verification email sent successfully.",
+    });
+
+  } catch (error: any) {
+    console.error(
+      "Verification email error:",
+      error?.response?.data || error?.message || error
+    );
+
+    return res.status(500).json({
+      success: false,
+      message: "Could not send verification email.",
+      error: error?.message || "VERIFICATION_EMAIL_ERROR",
+    });
   }
 };
 

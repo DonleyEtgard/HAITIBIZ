@@ -1,4 +1,44 @@
 {
+  "pwa": {
+    "installButton": "Enstale aplikasyon an",
+    "installed": "Aplikasyon an enstale ✓",
+    "title": "Ajoute HAITIBIZ sou aparèy ou",
+    "shareDescription": "Dekouvri HAITIBIZ, platfòm jesyon biznis la.",
+    "shareButton": "Pataje lyen an",
+    "close": "Fèmen",
+    "shareSuccess": "HAITIBIZ pare pou pataje.",
+    "copySuccess": "Lyen aplikasyon an kopye.",
+    "copyUnavailable": "Pataj pa disponib nan navigatè sa a.",
+    "instructions": {
+      "iosSafari": "Nan Safari, peze Pataje (kare ki gen flèch anlè a), desann nan opsyon yo, chwazi Ajoute sou ekran dakèy, epi peze Ajoute.",
+      "iosOther": "Louvri paj sa a nan Safari, peze Pataje (kare ki gen flèch anlè a), chwazi Ajoute sou ekran dakèy, epi peze Ajoute.",
+      "androidChrome": "Nan Chrome, peze meni an (⋮), chwazi Enstale aplikasyon an oswa Ajoute sou ekran dakèy, epi swiv etap yo.",
+      "androidOther": "Louvri paj sa a nan Chrome, peze meni an (⋮), epi chwazi Enstale aplikasyon an oswa Ajoute sou ekran dakèy.",
+      "desktop": "Sèvi ak meni navigatè a oswa ikòn enstalasyon nan ba adrès la, epi chwazi Enstale HAITIBIZ oswa Ajoute sou ekran dakèy."
+    }
+  },
+  "emailVerification": {
+    "title": "Verifye adrès imèl ou",
+    "instructions": "Verifye imèl ou pou kontinye itilize kont lan. Tcheke bwat spam la tou.",
+    "sent": "Firebase aksepte demann voye a. Sa pa garanti imèl la rive nan bwat resepsyon an.",
+    "notVerified": "Imèl ou poko verifye. Louvri dènye lyen an epi eseye ankò.",
+    "checkButton": "Mwen verifye imèl mwen",
+    "resendButton": "Voye imèl verifikasyon an ankò",
+    "loginButton": "Retounen nan koneksyon",
+    "errors": {
+      "invalid-email": "Firebase pa aksepte adrès imèl sa a.",
+      "user-disabled": "Kont Firebase sa a dezaktive.",
+      "too-many-requests": "Gen twòp demann. Tann anvan ou eseye ankò.",
+      "operation-not-allowed": "Verifikasyon imèl dezaktive nan pwojè Firebase sa a.",
+      "unauthorized-continue-uri": "Firebase refize domèn kontinyasyon an.",
+      "invalid-continue-uri": "Firebase refize URL kontinyasyon an.",
+      "network-request-failed": "Erè rezo. Tcheke koneksyon an epi eseye ankò.",
+      "no-current-user": "Konekte sou kont ki poko verifye a pou mande yon lòt imèl.",
+      "already-verified": "Imèl sa a deja verifye. Konekte pou kontinye.",
+      "refresh-failed": "Nou pa kapab mete estati verifikasyon an ajou. Eseye ankò.",
+      "unknown": "Firebase pa t kapab voye imèl verifikasyon an. Eseye pita."
+    }
+  },
   "navigation": {
     "pageTitles": { "roles": "Jesyon wòl", "users": "Administrasyon itilizatè", "products": "Jesyon pwodwi", "sales": "Tablo lavant", "customers": "Anyè kliyan", "stock": "Kontwòl envantè", "reports": "Rapò lavant", "subscription": "Abònman" },
     "publicNavbar": {

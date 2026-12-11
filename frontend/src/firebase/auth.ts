@@ -27,11 +27,6 @@ const requireAuth = () => {
   return auth;
 };
 
-const actionCodeSettings = {
-  url: `${window.location.origin}/verify-email`,
-  handleCodeInApp: false,
-};
-
 // ============================================================================
 // AUTHENTICATION FUNCTIONS
 // ============================================================================
@@ -60,12 +55,9 @@ export const registerUser = async (email: string, password: string) => {
  * @param user - Firebase User
  */
 export const sendEmailVerificationEmail = async (user: FirebaseUser | null) => {
-  if (!user) return;
-  try {
-    await sendEmailVerification(user, actionCodeSettings);
-  } catch (error) {
-    throw error;
-  }
+  if (!user) throw Object.assign(new Error("No authenticated Firebase user"), { code: "auth/no-current-user" });
+  if (user.emailVerified) return;
+  await sendEmailVerification(user);
 };
 
 /**

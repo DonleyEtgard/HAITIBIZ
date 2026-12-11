@@ -1,4 +1,44 @@
 {
+  "pwa": {
+    "installButton": "Instalar app",
+    "installed": "App instalada ✓",
+    "title": "Agregar HAITIBIZ a tu dispositivo",
+    "shareDescription": "Conoce HAITIBIZ, la plataforma de gestión empresarial.",
+    "shareButton": "Compartir enlace",
+    "close": "Cerrar",
+    "shareSuccess": "HAITIBIZ está listo para compartir.",
+    "copySuccess": "Enlace de la aplicación copiado.",
+    "copyUnavailable": "Compartir no está disponible en este navegador.",
+    "instructions": {
+      "iosSafari": "En Safari, toca Compartir (el cuadrado con la flecha hacia arriba), desplázate por las opciones y elige Agregar a pantalla de inicio. Luego toca Agregar.",
+      "iosOther": "Abre esta página en Safari, toca Compartir (el cuadrado con la flecha hacia arriba), elige Agregar a pantalla de inicio y toca Agregar.",
+      "androidChrome": "En Chrome, toca el menú (⋮) y elige Instalar aplicación o Agregar a pantalla de inicio. Sigue los pasos en pantalla.",
+      "androidOther": "Abre esta página en Chrome, toca el menú (⋮) y elige Instalar aplicación o Agregar a pantalla de inicio.",
+      "desktop": "Usa el menú del navegador o el icono de instalación en la barra de direcciones y elige Instalar HAITIBIZ o Agregar a pantalla de inicio."
+    }
+  },
+  "emailVerification": {
+    "title": "Verifica tu correo electrónico",
+    "instructions": "Verifica tu correo para continuar usando tu cuenta. Revisa también la carpeta de spam.",
+    "sent": "Firebase aceptó la solicitud de envío. Eso no garantiza la entrega en tu bandeja.",
+    "notVerified": "Tu correo aún no está verificado. Abre el enlace más reciente e inténtalo otra vez.",
+    "checkButton": "Ya verifiqué mi correo",
+    "resendButton": "Reenviar correo de verificación",
+    "loginButton": "Volver al inicio de sesión",
+    "errors": {
+      "invalid-email": "Firebase rechazó esta dirección de correo.",
+      "user-disabled": "Esta cuenta de Firebase está deshabilitada.",
+      "too-many-requests": "Hay demasiadas solicitudes. Espera antes de intentarlo de nuevo.",
+      "operation-not-allowed": "La verificación por correo está deshabilitada en este proyecto Firebase.",
+      "unauthorized-continue-uri": "Firebase rechazó el dominio de continuación.",
+      "invalid-continue-uri": "Firebase rechazó la URL de continuación.",
+      "network-request-failed": "Error de red. Comprueba tu conexión e inténtalo de nuevo.",
+      "no-current-user": "Inicia sesión en la cuenta pendiente de verificación para pedir otro correo.",
+      "already-verified": "Este correo ya está verificado. Inicia sesión para continuar.",
+      "refresh-failed": "No se pudo actualizar el estado de verificación. Inténtalo de nuevo.",
+      "unknown": "Firebase no pudo enviar el correo de verificación. Inténtalo más tarde."
+    }
+  },
   "navigation": {
     "pageTitles": { "roles": "Gestión de roles", "users": "Administración de usuarios", "products": "Gestión de productos", "sales": "Panel de ventas", "customers": "Directorio de clientes", "stock": "Control de inventario", "reports": "Informes de ventas", "subscription": "Suscripción" },
     "publicNavbar": {

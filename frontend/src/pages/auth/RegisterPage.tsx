@@ -55,7 +55,7 @@ const RegisterPage: React.FC = () => {
     }
     try {
       setFormError(null);
-      await register(
+      const verification = await register(
         formData.email.trim().toLowerCase(), 
         formData.password,
         formData.name.trim(), 
@@ -66,7 +66,14 @@ const RegisterPage: React.FC = () => {
           postalCode: formData.zipCode.trim() || undefined
         }
       );
-      navigate("/app/dashboard", { replace: true });
+      navigate("/verify-email", {
+        replace: true,
+        state: {
+          email: formData.email.trim().toLowerCase(),
+          sent: verification.sent,
+          errorCode: verification.errorCode,
+        },
+      });
     } catch (err: unknown) {
       setFormError((err instanceof Error ? err.message : null) || error || t("register.registrationError"));
     }

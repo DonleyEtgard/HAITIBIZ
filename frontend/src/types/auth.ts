@@ -8,6 +8,11 @@ export interface AppUser extends DBUser {
   firebaseToken?: string;
 }
 
+export interface VerificationSendResult {
+  sent: boolean;
+  errorCode?: string;
+}
+
 /**
  * AUTH CONTEXT
  */
@@ -32,12 +37,13 @@ export interface AuthContextType {
     name: string,
     lastName: string,
     address?: UserAddress
-  ) => Promise<void>;
+  ) => Promise<VerificationSendResult>;
 
   logout: () => Promise<void>;
 
   forgotPassword: (email: string) => Promise<void>;
-  resendVerificationEmail: () => Promise<void>;
+  resendVerificationEmail: () => Promise<VerificationSendResult>;
+  refreshEmailVerification: () => Promise<boolean>;
 
   error: string | null;
   clearError: () => void;

@@ -1,4 +1,44 @@
 {
+  "pwa": {
+    "installButton": "Installer l’application",
+    "installed": "Application installée ✓",
+    "title": "Ajouter HAITIBIZ à votre appareil",
+    "shareDescription": "Découvrez HAITIBIZ, la plateforme de gestion d’entreprise.",
+    "shareButton": "Partager le lien",
+    "close": "Fermer",
+    "shareSuccess": "HAITIBIZ est prêt à être partagé.",
+    "copySuccess": "Lien de l’application copié.",
+    "copyUnavailable": "Le partage n’est pas disponible dans ce navigateur.",
+    "instructions": {
+      "iosSafari": "Dans Safari, touchez Partager (le carré avec la flèche vers le haut), faites défiler les options, choisissez Sur l’écran d’accueil, puis touchez Ajouter.",
+      "iosOther": "Ouvrez cette page dans Safari, touchez Partager (le carré avec la flèche vers le haut), choisissez Sur l’écran d’accueil, puis Ajouter.",
+      "androidChrome": "Dans Chrome, touchez le menu (⋮), choisissez Installer l’application ou Ajouter à l’écran d’accueil, puis suivez les étapes.",
+      "androidOther": "Ouvrez cette page dans Chrome, touchez le menu (⋮), puis choisissez Installer l’application ou Ajouter à l’écran d’accueil.",
+      "desktop": "Utilisez le menu du navigateur ou l’icône d’installation dans la barre d’adresse, puis choisissez Installer HAITIBIZ ou Ajouter à l’écran d’accueil."
+    }
+  },
+  "emailVerification": {
+    "title": "Vérifiez votre adresse e-mail",
+    "instructions": "Vérifiez votre adresse pour continuer à utiliser votre compte. Consultez aussi les courriers indésirables.",
+    "sent": "Firebase a accepté la demande d’envoi. Cela ne garantit pas la livraison dans votre boîte de réception.",
+    "notVerified": "Votre adresse n’est pas encore vérifiée. Ouvrez le dernier lien puis réessayez.",
+    "checkButton": "J’ai vérifié mon adresse",
+    "resendButton": "Renvoyer l’e-mail de vérification",
+    "loginButton": "Retour à la connexion",
+    "errors": {
+      "invalid-email": "Firebase a refusé cette adresse e-mail.",
+      "user-disabled": "Ce compte Firebase est désactivé.",
+      "too-many-requests": "Trop de demandes. Attendez avant de réessayer.",
+      "operation-not-allowed": "La vérification par e-mail est désactivée dans ce projet Firebase.",
+      "unauthorized-continue-uri": "Firebase a refusé le domaine de continuation.",
+      "invalid-continue-uri": "Firebase a refusé l’URL de continuation.",
+      "network-request-failed": "Erreur réseau. Vérifiez votre connexion puis réessayez.",
+      "no-current-user": "Connectez-vous au compte non vérifié pour demander un nouvel e-mail.",
+      "already-verified": "Cette adresse est déjà vérifiée. Connectez-vous pour continuer.",
+      "refresh-failed": "Impossible d’actualiser le statut. Réessayez.",
+      "unknown": "Firebase n’a pas pu envoyer l’e-mail de vérification. Réessayez plus tard."
+    }
+  },
   "navigation": {
     "pageTitles": { "roles": "Gestion des rôles", "users": "Administration des utilisateurs", "products": "Gestion des produits", "sales": "Tableau des ventes", "customers": "Répertoire clients", "stock": "Gestion des stocks", "reports": "Rapports de ventes", "subscription": "Abonnement" },
     "publicNavbar": {

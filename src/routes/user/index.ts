@@ -13,8 +13,8 @@ import {
   createSubscriptionPayment,
   toggleUserStateController,
   createEmployeeController,
-  mercadoPagoWebhook
-
+  mercadoPagoWebhook,
+  sendVerificationEmailController
 } from "./controllers";
 
 import { authenticateFirebase } from "../../middlewares/authenticateFirebase";
@@ -80,7 +80,12 @@ router.put(
   authorizeSuperadminOnly,
   approvePayment
 );
-
+router.post(
+  "/send-verification",
+  authenticateFirebase,
+  requireVerifiedEmail,
+  sendVerificationEmailController
+);
 // ============================================================================
 // ADMIN ROUTES
 // ============================================================================

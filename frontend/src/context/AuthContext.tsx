@@ -1,13 +1,16 @@
 import React, { createContext, useContext, useEffect, useState, } from "react";
 import type { User as FirebaseUser } from "firebase/auth";
+import { reload } from "firebase/auth";
 
 import { loginUser, registerUser, logoutUser, observeAuth,
   getFirebaseIdToken, sendEmailVerificationEmail,
+  forgotPassword as firebaseForgotPassword,
 } from "../firebase/auth";
 import API from "../services/api";
 
 import type { AuthContextType, AppUser, DBUser,
 } from "../types/auth";
+import type { VerificationSendResult } from "../types/auth";
 
 // ============================================================================
 // CONTEXT CREATION
@@ -322,7 +325,7 @@ export const AuthProvider: React.FC<
     name: string,
     lastName: string,
     address?: { street?: string; city?: string; postalCode?: string }
-  ) => {
+  ) : Promise<VerificationSendResult> => {
     try {
       setError(null);
       setIsRegistering(true);
@@ -338,6 +341,18 @@ export const AuthProvider: React.FC<
           email,
           password
         );
+
+      let verificationResult: VerificationSendResult = { sent: false };
+      if (!credential.user.emailVerified) {
+        try {
+          await sendEmailVerificationEmail(credential.user);
+          verificationResult = { sent: true };
+        } catch (verificationError: any) {
+          const errorCode = typeof verificationError?.code === "string" ? verificationError.code : "auth/unknown";
+          console.error("Email verification send failed:", errorCode);
+          verificationResult = { sent: false, errorCode };
+        }
+      }
 
       const idToken =
         await getFirebaseIdToken(
@@ -392,6 +407,7 @@ export const AuthProvider: React.FC<
       setIsAuthenticated(MUST_VERIFY_EMAIL ? (credential.user.emailVerified || mongoUser.role === "superadmin") : true);
 
       localStorage.setItem("user", JSON.stringify(appUser));
+      return verificationResult;
 
     } catch (err: any) {
       // Limpiar en caso de fallo en el registro de Mongo
@@ -506,30 +522,47 @@ export const AuthProvider: React.FC<
   // RE-ENVIAR CORREO DE VERIFICACIÓN
   // ==========================================================================
 
-  const resendVerificationEmail = async () => {
+  const resendVerificationEmail = async (): Promise<VerificationSendResult> => {
+    setError(null);
+    const currentUser = firebaseUser;
+    if (!currentUser) return { sent: false, errorCode: "auth/no-current-user" };
+    if (currentUser.emailVerified) return { sent: false, errorCode: "auth/already-verified" };
     try {
-      setError(null);
-      if (!firebaseUser) throw new Error("Debes estar logueado para verificar el correo");
-      
-      await sendEmailVerificationEmail(firebaseUser);
-      console.log("✅ Correo de verificación enviado");
-    } catch (err: any) {
-      console.error("❌ VERIFICATION ERROR:", err);
-      setError(
-        err?.message || "Error al enviar el correo de verificación"
-      );
+      await sendEmailVerificationEmail(currentUser);
+      return { sent: true };
+    } catch (verificationError: any) {
+      const errorCode = typeof verificationError?.code === "string" ? verificationError.code : "auth/unknown";
+      console.error("Email verification resend failed:", errorCode);
+      return { sent: false, errorCode };
     }
-                
   };
 
-  // ==========================================================================
-  // RECUPERAR CONTRASEÑA
-  // ==========================================================================
+  const refreshEmailVerification = async () => {
+    const currentUser = firebaseUser;
+    if (!currentUser) return false;
+    await reload(currentUser);
+    setFirebaseUser(currentUser);
+    if (!currentUser.emailVerified) return false;
 
+    const idToken = await getFirebaseIdToken(currentUser);
+    localStorage.setItem("firebaseToken", idToken);
+    const response = await API.get<{ success: boolean; data: { user: DBUser | null } }>("/users/me");
+    const mongoUser = response.data?.data?.user;
+    if (!mongoUser) return false;
+    const appUser: AppUser = { ...mongoUser, firebaseToken: idToken };
+    setUser(appUser);
+    setIsAuthenticated(true);
+    localStorage.setItem("user", JSON.stringify(appUser));
+    return true;
+  };
+
+  // ========================================================================
+  // RECUPERAR CONTRASEÑA
+  // ========================================================================
   const sendPasswordReset = async (email: string) => {
     try {
       setError(null);
-      await API.post("/auth/password-reset", { email });
+      await firebaseForgotPassword(email);
     } catch (err: any) {
       setError(err?.message || "Error al enviar el correo de recuperación");
       throw err;
@@ -596,6 +629,8 @@ export const AuthProvider: React.FC<
     refreshToken,
 
     resendVerificationEmail,
+
+    refreshEmailVerification,
 
     forgotPassword: sendPasswordReset,
 

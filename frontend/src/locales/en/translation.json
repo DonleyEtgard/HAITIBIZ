@@ -1,4 +1,44 @@
 {
+  "pwa": {
+    "installButton": "Install app",
+    "installed": "App installed ✓",
+    "title": "Add HAITIBIZ to your device",
+    "shareDescription": "Discover HAITIBIZ, the business management platform.",
+    "shareButton": "Share link",
+    "close": "Close",
+    "shareSuccess": "HAITIBIZ is ready to share.",
+    "copySuccess": "App link copied.",
+    "copyUnavailable": "Sharing is unavailable in this browser.",
+    "instructions": {
+      "iosSafari": "In Safari, tap Share (the square with the up arrow), scroll the options and choose Add to Home Screen, then tap Add.",
+      "iosOther": "Open this page in Safari, tap Share (the square with the up arrow), choose Add to Home Screen, then tap Add.",
+      "androidChrome": "In Chrome, tap the menu (⋮) and choose Install app or Add to Home screen. Follow the on-screen steps.",
+      "androidOther": "Open this page in Chrome, tap the menu (⋮), then choose Install app or Add to Home screen.",
+      "desktop": "Use your browser menu or the install icon in the address bar and choose Install HAITIBIZ or Add to Home screen."
+    }
+  },
+  "emailVerification": {
+    "title": "Verify your email address",
+    "instructions": "Verify your email to continue using your account. Check your inbox and spam folder.",
+    "sent": "Firebase accepted the verification email request. Delivery to your inbox is not guaranteed.",
+    "notVerified": "Your email is not verified yet. Open the latest verification link and try again.",
+    "checkButton": "I've verified my email",
+    "resendButton": "Resend verification email",
+    "loginButton": "Return to login",
+    "errors": {
+      "invalid-email": "Firebase rejected this email address.",
+      "user-disabled": "This Firebase account is disabled.",
+      "too-many-requests": "Too many requests. Wait before trying again.",
+      "operation-not-allowed": "Email verification is disabled for this Firebase project.",
+      "unauthorized-continue-uri": "Firebase rejected the continuation domain.",
+      "invalid-continue-uri": "Firebase rejected the continuation URL.",
+      "network-request-failed": "Network error. Check your connection and try again.",
+      "no-current-user": "Sign in to the unverified account to request another email.",
+      "already-verified": "This email is already verified. Sign in to continue.",
+      "refresh-failed": "Could not refresh verification status. Try again.",
+      "unknown": "Firebase could not send the verification email. Try again later."
+    }
+  },
   "navigation": {
     "pageTitles": { "roles": "Role management", "users": "User administration", "products": "Product management", "sales": "Sales dashboard", "customers": "Customer directory", "stock": "Inventory control", "reports": "Sales reports", "subscription": "Subscription" },
     "publicNavbar": {
