@@ -502,7 +502,7 @@ const [search, setSearch] = useState("");
                         <Button
                           size="small"
                           variant="outlined"
-                          sx={{ minWidth: 45, padding: 0 , color: 'white', frontWeight: 900 }}
+                          sx={{ minWidth: 45, padding: 0 , color: 'black', frontWeight: 900 }}
                           onClick={() =>
                             decreaseQty(
                               item.product._id
@@ -515,7 +515,7 @@ const [search, setSearch] = useState("");
                         <Button
                           size="small"
                           variant="outlined"
-                          sx={{ minWidth: 45, padding: 0 , color: 'white', frontWeight: 900 }}
+                          sx={{ minWidth: 45, padding: 0 , color: 'black', frontWeight: 900 }}
                           onClick={() =>
                             addToCart(item.product)
                           }

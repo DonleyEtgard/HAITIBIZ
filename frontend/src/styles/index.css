@@ -1,6 +1,30 @@
 @import "tailwindcss";
 @config "../../tailwind.config.cjs";
 
+:root {
+  --bg: #131315;
+  --surface: #1c1c21;
+  --surface-2: #202127;
+
+  --text: #e4e2e4;
+  --muted: #9ca3af;
+
+  --primary: #6366f1;
+  --secondary: #3b82f6;
+
+  --border: #2b2d31;
+
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+
+  /* Semantic UI Mapping for Components */
+  --on-surface: #e4e2e4;
+  --on-surface-variant: #9ca3af;
+  --surface-container: #1c1c21;
+  --outline-variant: #2b2d31;
+}
+
 /* Authentication forms use their own controls so global form styles cannot flatten them. */
 .auth-form { width: 100%; }
 .auth-form .auth-field {
@@ -81,29 +105,6 @@
 /* =========================================================
    ROOT VARIABLES
 ========================================================= */
-:root {
-  --bg: #131315;
-  --surface: #1c1c21;
-  --surface-2: #202127;
-
-  --text: #e4e2e4;
-  --muted: #9ca3af;
-
-  --primary: #6366f1;
-  --secondary: #3b82f6;
-
-  --border: #2b2d31;
-
-  --success: #10b981;
-  --warning: #f59e0b;
-  --danger: #ef4444;
-
-  /* Semantic UI Mapping for Components */
-  --on-surface: #e4e2e4;
-  --on-surface-variant: #9ca3af;
-  --surface-container: #1c1c21;
-  --outline-variant: #2b2d31;
-}
 
 /* =========================================================
    BASE
